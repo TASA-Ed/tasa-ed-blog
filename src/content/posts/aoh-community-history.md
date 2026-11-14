@@ -3,7 +3,7 @@ title: AI 时代，回望前人如何制作历史时代模组
 published: 2026-10-26
 pinned: false
 description: 现在，几乎每一个人都在使用 AI 制作模组，我认为有必要回望一下前人是如何制作历史时代模组的。
-tags: [社区, 游戏]
+tags: [社区, 游戏, 历史时代]
 category: 游戏
 author: 德二吹风机
 draft: false

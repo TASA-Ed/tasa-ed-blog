@@ -3,7 +3,7 @@ title: 黑山起源 登陆 Steam 10 周年！
 published: 2025-05-06
 pinned: false
 description: 《黑山起源》在 Steam 上架 10 周年
-tags: [游戏]
+tags: [游戏, 半条命]
 category: 游戏
 author: 德二吹风机
 draft: false

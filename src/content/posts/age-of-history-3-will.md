@@ -3,7 +3,7 @@ title: 历史时代3 已在Steam上线!
 published: 2024-10-22
 pinned: false
 description: 历史时代3 已在Steam上线!
-tags: [游戏]
+tags: [游戏, 历史时代]
 category: 游戏
 author: 德二吹风机
 draft: false
