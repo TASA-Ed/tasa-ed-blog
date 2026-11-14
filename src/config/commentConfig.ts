@@ -25,7 +25,6 @@ export const commentConfig: CommentConfig = {
     ],
     wordLimit: [2, 600],
     requiredMeta: ["nick", "mail"],
-    visitorCount: true,
     search: false,
     imageUploader: async (image: File) => {
       let formData = new FormData();
