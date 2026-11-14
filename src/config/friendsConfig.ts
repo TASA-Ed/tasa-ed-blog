@@ -167,6 +167,15 @@ export const friendsConfig: FriendLink[] = [
     enabled: true,
   },
   {
+    title: "CaaMoe",
+    imgurl: "https://avatars.githubusercontent.com/u/70059785",
+    desc: "啊啊啊啊啊啊",
+    siteurl: "https://blog.caa.moe/",
+    tags: ["博客"],
+    weight: 9,
+    enabled: true,
+  },
+  {
     title: "鹰歌框架游戏引擎",
     imgurl: "/blog/assets/logos/logo-makerframe.avif",
     desc: "鹰歌MakerFrame框架游戏引擎",
