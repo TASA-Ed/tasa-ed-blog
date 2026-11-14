@@ -23,6 +23,9 @@ export const commentConfig: CommentConfig = {
       "https://cdn.tasaed.top/i/2026/bmoji/bmoji_um.png",
       "https://cdn.tasaed.top/i/2026/emoji/reaction/38.png",
     ],
+    wordLimit: [2, 600],
+    requiredMeta: ["nick", "mail"],
+    visitorCount: true,
     search: false,
     imageUploader: async (image: File) => {
       let formData = new FormData();
@@ -42,13 +45,13 @@ export const commentConfig: CommentConfig = {
       }
       return resp_1.data.links.url;
     },
-    locales: {
+    locale: {
       admin: "可爱的管理员",
       level0: "萌新",
-      level1: "普通",
-      level2: "高手",
-      level3: "小佬",
-      level4: "大佬",
+      level1: "大萌新",
+      level2: "大大萌新",
+      level3: "大大大萌新",
+      level4: "大大大大萌新",
       level5: "真萌新",
       reaction0: "点赞",
       reaction1: "戳一戳",

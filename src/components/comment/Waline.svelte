@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { init } from "@waline/client";
+  import { init, type WalineInstance } from "@waline/client";
   import { onMount, onDestroy } from "svelte";
 
   import "@waline/client/waline.css";
@@ -11,27 +11,18 @@
 
   const { path }: Props = $props();
 
-  let walineInstance;
-  let el;
+  let walineInstance: WalineInstance | null;
+  let el: Node | null;
 
   onMount(() => {
-    walineInstance = init({
-      serverURL: commentConfig.waline?.serverURL as string,
-      lang: commentConfig.waline?.lang as string,
-      emoji: commentConfig.waline?.emoji,
-      login: commentConfig.waline?.login,
-      reaction: commentConfig.waline?.reaction,
-      search: commentConfig.waline?.search,
-      recaptchaV3Key: commentConfig.waline?.recaptchaV3Key,
-      imageUploader: commentConfig.waline?.imageUploader,
-      locale: commentConfig.waline?.locales,
-      requiredMeta: ["nick", "mail"],
-      el: "#waline",
-      path: path,
-      dark: "html.dark",
-      wordLimit: [2, 600],
-      ...(commentConfig.waline?.visitorCount ? { pageview: true } : {}),
-    });
+    if (commentConfig.type == "waline")
+      walineInstance = init({
+        ...commentConfig.waline,
+        el: "#waline",
+        path: path,
+        dark: "html.dark",
+        ...(commentConfig.waline?.visitorCount ? { pageview: true } : {}),
+      });
   });
 
   onDestroy(() => {
