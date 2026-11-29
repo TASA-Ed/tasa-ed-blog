@@ -176,6 +176,15 @@ export const friendsConfig: FriendLink[] = [
     enabled: true,
   },
   {
+    title: "Xalor的小站",
+    imgurl: "https://xalor.cn/logo-256.webp",
+    desc: "Xalor 个人主页和博客，手记、日常",
+    siteurl: "https://xalor.cn/",
+    tags: ["博客"],
+    weight: 9,
+    enabled: true,
+  },
+  {
     title: "鹰歌框架游戏引擎",
     imgurl: "/blog/assets/logos/logo-makerframe.avif",
     desc: "鹰歌MakerFrame框架游戏引擎",
