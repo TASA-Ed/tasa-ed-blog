@@ -52,7 +52,7 @@ import { Icon } from "astro-icon/components";
         return;
       }
       var overlap = getToolbarOverlap() || 48; // visualViewport 无法反映底部栏时的兜底高度
-      indicator.style.bottom = TARGET_CLEARANCE + overlap + "px";
+      indicator.style.bottom = `${TARGET_CLEARANCE + overlap  }px`;
     }
 
     window.addEventListener("scroll", updateVisibility, { passive: true });
