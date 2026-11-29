@@ -1,6 +1,4 @@
-import { readFile } from "node:fs/promises";
-
-import { assertSafeSvgForDom, initMerman, renderSvg } from "@mermanjs/web";
+import { createNodeEngine } from "@mermanjs/node";
 import { h } from "hastscript";
 import { visit } from "unist-util-visit";
 
@@ -16,12 +14,7 @@ import {
 } from "./utils/diagramConstants.js";
 import { extractText } from "./utils/extractText.js";
 
-const mermanWasmUrl = import.meta.resolve("@mermanjs/web/pkg/merman_wasm_bg.wasm");
-await initMerman({
-  wasm: {
-    module_or_path: await readFile(new URL(mermanWasmUrl)),
-  },
-});
+const engine = await createNodeEngine();
 
 /**
  * 在构建时将 Mermaid 源码渲染为浅色和深色两套静态 SVG
@@ -40,23 +33,26 @@ function removeSvgMaxWidth(svg) {
 }
 
 function buildMermaidSvgs(mermaidCode, themeConfig, diagramIndex) {
-  const lightSvg = renderSvg(mermaidCode, {
-    host_theme: { preset: themeConfig.lightTheme },
-    svg: {
-      diagram_id: `mermaid-${diagramIndex}-light`,
-      pipeline: "parity",
-    },
+  const lightSvg = engine.renderSvgSync(mermaidCode, {
+    optionsJson: JSON.stringify({
+      version: 3,
+      theme: { preset: themeConfig.lightTheme },
+      svg: {
+        diagram_id: `mermaid-${diagramIndex}-light`,
+        pipeline: "parity",
+      },
+    }),
   });
-  const darkSvg = renderSvg(mermaidCode, {
-    host_theme: { preset: themeConfig.darkTheme },
-    svg: {
-      diagram_id: `mermaid-${diagramIndex}-dark`,
-      pipeline: "parity",
-    },
+  const darkSvg = engine.renderSvgSync(mermaidCode, {
+    optionsJson: JSON.stringify({
+      version: 3,
+      theme: { preset: themeConfig.darkTheme },
+      svg: {
+        diagram_id: `mermaid-${diagramIndex}-dark`,
+        pipeline: "parity",
+      },
+    }),
   });
-
-  assertSafeSvgForDom(lightSvg);
-  assertSafeSvgForDom(darkSvg);
 
   return {
     lightSvg: removeSvgMaxWidth(lightSvg),
