@@ -243,6 +243,10 @@ export const en: Translation = {
   [Key.siteInfoDomain]: "Domain",
   [Key.siteInfoLicense]: "License",
 
+  [Key.fullscreenLayout]: "Fullscreen Layout",
+  [Key.fullscreenClassicLayout]: "Classic",
+  [Key.fullscreenHeroLayout]: "Hero",
+
   // Calendar Component
   [Key.calendarSunday]: "Sun",
   [Key.calendarMonday]: "Mon",
@@ -301,4 +305,11 @@ export const en: Translation = {
 
   // 自定义
   [Key.cBackToTop]: "Back to Top",
+
+  // Immersive Reading
+  [Key.immersiveReading]: "Immersive Reading",
+  [Key.enterImmersiveReading]: "Enter Immersive Reading",
+  [Key.exitImmersiveReading]: "Exit Immersive Reading",
+  [Key.tocExpand]: "Expand directory",
+  [Key.tocCollapse]: "Collapse directory",
 };

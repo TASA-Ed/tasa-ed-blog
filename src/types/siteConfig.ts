@@ -7,6 +7,7 @@ import type {
   WALLPAPER_NONE,
   WALLPAPER_OVERLAY,
 } from "../constants/constants";
+import type { ImmersiveReadingConfig } from "./immersiveReadingConfig";
 
 export type LIGHT_DARK_MODE = typeof LIGHT_MODE | typeof DARK_MODE | typeof SYSTEM_MODE;
 
@@ -145,10 +146,18 @@ export type SiteConfig = {
     showLastModified: boolean;
     // 文章过期阈值（天数），超过此天数才显示"上次编辑"卡片
     outdatedThreshold?: number;
-    // 是否显示分享海报按钮
-    sharePoster?: boolean;
+    // 是否显示文章页的分享按钮
+    share: boolean;
+    // 是否显示上一篇/下一篇文章导航
+    postNavigation: boolean;
+    // 是否显示相关文章推荐
+    relatedPosts: boolean;
+    // 是否显示随机文章推荐
+    randomPosts: boolean;
     // OpenGraph图片功能
     generateOgImages: boolean;
+    // 沉浸阅读配置
+    immersiveReading?: ImmersiveReadingConfig;
   };
 
   // 分页配置

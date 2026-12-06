@@ -161,13 +161,11 @@ function registerSwupHooks(): void {
       const isFullscreen =
         document.documentElement.getAttribute("data-wallpaper-mode") === "fullscreen";
       if (delta !== 0 && (isFullscreen || Math.abs(delta) <= window.innerHeight * 0.75)) {
-        contentPanel.style.willChange = "transform";
         contentPanel.style.transition = "none";
         contentPanel.style.transform = `translateY(${delta}px)`;
         void contentPanel.offsetWidth;
         contentPanel.style.transition = "";
         contentPanel.style.transform = "";
-        window.setTimeout(() => contentPanel.style.removeProperty("will-change"), 260);
       }
     }
 
@@ -213,6 +211,9 @@ function registerSwupHooks(): void {
     // 更新网格列数和侧边栏组件可见性
     updateMainGridCols();
     updateSidebarComponentsVisibility();
+
+    // 过渡后重新测量，恢复初始高度尚未就绪时跳过的侧栏间距。
+    window.setTimeout(() => updateSidebarComponentsVisibility(), 300);
 
     // hide the temp high element when the transition is done
     const heightExtend = document.getElementById("page-height-extend");

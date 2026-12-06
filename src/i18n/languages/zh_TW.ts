@@ -264,6 +264,10 @@ export const zh_TW: Translation = {
   [Key.calendarHeatmapWeek]: "{month}月第{week}週，{count}篇文章",
   [Key.advertisement]: "廣告",
 
+  [Key.fullscreenLayout]: "全屏佈局",
+  [Key.fullscreenClassicLayout]: "經典模式",
+  [Key.fullscreenHeroLayout]: "Hero 模式",
+
   [Key.shareArticle]: "分享",
   [Key.generatingPoster]: "海報生成中...",
   [Key.copied]: "已複製",
@@ -297,4 +301,10 @@ export const zh_TW: Translation = {
 
   // 自定义
   [Key.cBackToTop]: "返回頂部",
+	// 沉浸閱讀
+	[Key.immersiveReading]: "沉浸閱讀",
+	[Key.enterImmersiveReading]: "進入沉浸閱讀",
+	[Key.exitImmersiveReading]: "退出沉浸閱讀",
+	[Key.tocExpand]: "展開目錄",
+	[Key.tocCollapse]: "摺疊目錄",
 };

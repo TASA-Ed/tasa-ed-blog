@@ -265,6 +265,10 @@ export const ko: Translation = {
   [Key.calendarHeatmapWeek]: "{month}의 {week}주차, 게시글 {count}개",
   [Key.advertisement]: "광고",
 
+  [Key.fullscreenLayout]: "전체화면 레이아웃",
+  [Key.fullscreenClassicLayout]: "클래식",
+  [Key.fullscreenHeroLayout]: "히어로",
+
   [Key.shareArticle]: "공유",
   [Key.generatingPoster]: "포스터 생성 중...",
   [Key.copied]: "복사됨",
@@ -299,4 +303,10 @@ export const ko: Translation = {
 
   // 自定义
   [Key.cBackToTop]: "맨 위로",
+	// 몰입형 읽기
+	[Key.immersiveReading]: "몰입형 읽기",
+	[Key.enterImmersiveReading]: "몰입형 읽기 시작",
+	[Key.exitImmersiveReading]: "몰입형 읽기 종료",
+	[Key.tocExpand]: "목차 펼치기",
+	[Key.tocCollapse]: "목차 접기",
 };

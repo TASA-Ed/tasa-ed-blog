@@ -275,6 +275,10 @@ enum I18nKey {
   codeCollapsibleExpanded = "codeCollapsibleExpanded",
   codeCollapsibleCollapsed = "codeCollapsibleCollapsed",
 
+  fullscreenLayout = "fullscreenLayout",
+  fullscreenClassicLayout = "fullscreenClassicLayout",
+  fullscreenHeroLayout = "fullscreenHeroLayout",
+
   // 相册页面
   gallery = "gallery",
   galleryDescription = "galleryDescription",
@@ -295,6 +299,13 @@ enum I18nKey {
 
   // custom
   cBackToTop = "cBackToTop",
+
+  // 沉浸阅读 (immersive reading)
+  immersiveReading = "immersiveReading",
+  enterImmersiveReading = "enterImmersiveReading",
+  exitImmersiveReading = "exitImmersiveReading",
+  tocExpand = "tocExpand",
+  tocCollapse = "tocCollapse",
 }
 
 export default I18nKey;

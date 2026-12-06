@@ -41,6 +41,9 @@ export const displaySettingsConfig: DisplaySettingsConfig = resolveDisplaySettin
   // 壁纸模式切换开关
   wallpaperModeSwitchable: false,
 
+  // 全屏壁纸布局切换开关（classic / hero）
+  fullscreenLayoutSwitchable: false,
+
   // 水波纹动画开关
   wavesSwitchable: false,
 

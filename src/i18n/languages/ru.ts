@@ -268,6 +268,10 @@ export const ru: Translation = {
   [Key.calendarHeatmapWeek]: "Неделя {week} {month}, {count} записей",
   [Key.advertisement]: "Реклама",
 
+  [Key.fullscreenLayout]: "Полноэкранный макет",
+  [Key.fullscreenClassicLayout]: "Классический",
+  [Key.fullscreenHeroLayout]: "Hero",
+
   [Key.shareArticle]: "Поделиться",
   [Key.generatingPoster]: "Создание постера...",
   [Key.copied]: "Скопировано",
@@ -302,4 +306,10 @@ export const ru: Translation = {
 
   // 自定义
   [Key.cBackToTop]: "Вернуться к началу",
+	// Чтение без отвлечений
+	[Key.immersiveReading]: "Чтение без отвлечений",
+	[Key.enterImmersiveReading]: "Войти в режим чтения",
+	[Key.exitImmersiveReading]: "Выйти из режима чтения",
+	[Key.tocExpand]: "Развернуть оглавление",
+	[Key.tocCollapse]: "Свернуть оглавление",
 };

@@ -240,6 +240,10 @@ export const zh_CN: Translation = {
   [Key.siteInfoDomain]: "站点域名",
   [Key.siteInfoLicense]: "文章许可",
 
+  [Key.fullscreenLayout]: "全屏布局",
+  [Key.fullscreenClassicLayout]: "经典模式",
+  [Key.fullscreenHeroLayout]: "Hero 模式",
+
   // 日历组件
   [Key.calendarSunday]: "日",
   [Key.calendarMonday]: "一",
@@ -297,4 +301,10 @@ export const zh_CN: Translation = {
 
   // 自定义
   [Key.cBackToTop]: "返回顶部",
+	// 沉浸阅读
+	[Key.immersiveReading]: "沉浸阅读",
+	[Key.enterImmersiveReading]: "进入沉浸阅读",
+	[Key.exitImmersiveReading]: "退出沉浸阅读",
+	[Key.tocExpand]: "展开目录",
+	[Key.tocCollapse]: "折叠目录",
 };
