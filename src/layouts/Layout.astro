@@ -153,6 +153,68 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     <style is:inline>
 			@layer properties, theme, base, components, utilities;
 		</style>
+    <meta name="firefly-build-id" content={__FIREFLY_BUILD_ID__} />
+    {
+      !import.meta.env.DEV && (
+        <script
+          is:inline
+          define:vars={{
+            assetPrefix: `${import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`}_astro/`,
+          }}
+        >
+          (function () {
+            if (window.__fireflyEarlyAssetErrorInit) return;
+            window.__fireflyEarlyAssetErrorInit = true;
+            // 在模块脚本解析前捕获首屏核心 CSS/JS 资源 404（如 HTML 来自缓存、旧 _astro 资源已被新部署清除）
+            var STORAGE_KEY = "firefly:asset-reload";
+            var COOLDOWN_MS = 15000;
+            var reloaded = false;
+            function isBuildAsset(raw) {
+              if (!raw) return false;
+              try {
+                var u = new URL(raw, window.location.href);
+                return u.origin === window.location.origin && u.pathname.indexOf(assetPrefix) === 0;
+              } catch (_) {
+                return false;
+              }
+            }
+            function reloadOnce() {
+              if (reloaded) return;
+              var href = window.location.href;
+              var now = Date.now();
+              try {
+                var raw = sessionStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                  var prev = JSON.parse(raw);
+                  if (prev && prev.url === href && now - prev.at < COOLDOWN_MS) return;
+                }
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ url: href, at: now }));
+              } catch (_) {}
+              reloaded = true;
+              window.location.reload();
+            }
+            window.addEventListener(
+              "error",
+              function (event) {
+                var target = event.target;
+                if (!target || target === window) return;
+                if (target.tagName === "SCRIPT" && isBuildAsset(target.src)) {
+                  reloadOnce();
+                  return;
+                }
+                if (target.tagName === "LINK") {
+                  var rel = (target.rel || "").toLowerCase();
+                  if ((rel === "stylesheet" || rel === "modulepreload") && isBuildAsset(target.href)) {
+                    reloadOnce();
+                  }
+                }
+              },
+              true,
+            );
+          })();
+        </script>
+      )
+    }
 
     <title>{pageTitle}</title>
     <meta

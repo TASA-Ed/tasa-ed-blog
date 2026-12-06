@@ -16,6 +16,10 @@ declare global {
     spinePlayerInstance?: any;
     /** 布局初始化守卫,确保模块脚本只执行一次 */
     __fireflyLayoutInit?: boolean;
+    /** 资源失效自动重载监听器守卫 */
+    __fireflyAssetReloadInit?: boolean;
+    /** 首屏内联资源错误监听器守卫 */
+    __fireflyEarlyAssetErrorInit?: boolean;
     /** 图片 no-referrer MutationObserver 守卫 */
     __fireflyNoReferrerObserverInit?: boolean;
     /** 布局过渡初始化守卫 */

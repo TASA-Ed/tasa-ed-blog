@@ -1,3 +1,4 @@
+import { setupAssetReloadRecovery } from "@/utils/asset-reload";
 import { setupClientTransitions } from "@/utils/client-transitions";
 import {
   registerContentOverflowListeners,
@@ -25,6 +26,7 @@ export function initLayout(): void {
   // 切页后的页面状态刷新由 ClientRouter 生命周期监听器负责）
   if (window.__fireflyLayoutInit) return;
   window.__fireflyLayoutInit = true;
+  setupAssetReloadRecovery();
 
   initializeFloatingPanels();
 

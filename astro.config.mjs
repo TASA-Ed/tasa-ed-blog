@@ -51,12 +51,14 @@ import { remarkPlantuml } from "./src/plugins/remark-plantuml.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { remarkWikiLink } from "./src/plugins/remark-wiki-link.js";
 import { collectUsedFontCssVars } from "./src/utils/fontHelper";
+import { createBuildFingerprint } from "./src/utils/build-fingerprint";
 
 if (process.env.NODE_ENV === "development") {
 	setMaxListeners(20);
 }
 
 let expressiveCodeAssets = [];
+const buildFingerprint = createBuildFingerprint();
 
 // https://astro.build/config
 export default defineConfig({
@@ -303,6 +305,9 @@ export default defineConfig({
 		}),
 	},
 	vite: {
+		define: {
+			__FIREFLY_BUILD_ID__: JSON.stringify(buildFingerprint),
+		},
 		plugins: [tailwindcss()],
 		server: {
 			watch: {

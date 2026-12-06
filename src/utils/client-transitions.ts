@@ -11,6 +11,7 @@ import {
   siteConfig,
 } from "@/config";
 import type { WALLPAPER_MODE } from "@/types/config";
+import { attachBuildFingerprintCheck } from "@/utils/asset-reload";
 import { scheduleContentOverflowEnhancements } from "@/utils/content-overflow-utils";
 import { initializeFloatingPanels } from "@/utils/floating-panel-utils";
 import {
@@ -176,6 +177,7 @@ let hasCompletedInitialLoad = false;
 export function setupClientTransitions(): void {
   document.addEventListener("astro:before-preparation", (event) => {
     const prepEvent = event as TransitionBeforePreparationEvent;
+    attachBuildFingerprintCheck(prepEvent);
     document.documentElement.style.setProperty("--content-delay", "0ms");
     // 关闭持久抽屉以释放背景滚动锁
     document.getElementById("nav-menu-panel")?.classList.add("float-panel-closed");
