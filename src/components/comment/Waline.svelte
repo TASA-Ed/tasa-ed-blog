@@ -26,16 +26,19 @@
   });
 
   onDestroy(() => {
-    // 只有节点仍在 DOM 树中时才 destroy，否则 swup 已经处理了
-    if (walineInstance && document.body.contains(el)) {
-      walineInstance?.destroy();
+    if (walineInstance) {
+      try {
+        walineInstance.destroy();
+      } catch {
+        // 节点已被 ClientRouter 替换时忽略清理错误
+      }
     }
     walineInstance = null;
   });
 </script>
 
 <div class="relative w-full">
-  <div id="waline" bind:this={el}></div>
+  <div id="waline" class="min-h-24" bind:this={el}></div>
 </div>
 
 <style>

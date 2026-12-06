@@ -768,7 +768,7 @@ body:not(.is-home) #wallpaper-wrapper.wallpaper-fullscreen .scroll-down-indicato
     display: none !important;
 }
 
-/* Fullscreen 模式下非首页隐藏主页标题文字（Swup 页面切换时通过 hidden 类控制） */
+/* Fullscreen 模式下非首页隐藏主页标题文字（切页时通过 hidden 类控制） */
 #wallpaper-wrapper.wallpaper-fullscreen .banner-home-text-overlay.hidden {
     display: none !important;
 }
@@ -948,8 +948,7 @@ html[data-wallpaper-mode="fullscreen"][data-fullscreen-layout="classic"] body:no
     display: flex !important;
 }
 
-/* classic 首页：隐藏残留/持久化的非首页覆盖层（wrapper 在 Swup 容器外、切页不重渲染，
-   从非首页切回首页时上一页的标题覆盖层会残留，其自带 lg:flex 在桌面端会让标题残影居中闪现） */
+/* classic 首页：隐藏残留/持久化的非首页覆盖层（从非首页切回首页时避免非首页标题残影闪现） */
 html[data-wallpaper-mode="fullscreen"][data-fullscreen-layout="classic"] body.is-home #wallpaper-wrapper .banner-page-title-overlay,
 html[data-wallpaper-mode="fullscreen"][data-fullscreen-layout="classic"] body.is-home #wallpaper-wrapper .banner-post-meta-overlay {
     display: none !important;

@@ -1,9 +1,10 @@
 ---
 import type { MarkdownHeading } from "astro";
 import { siteConfig } from "@/config";
-import BackToComment from "./BackToComment.astro";
-import BackToHome from "./BackToHome.astro";
-import BackToTop from "./BackToTop.astro";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import { url } from "@/utils/url-utils";
+import FloatingActions from "./FloatingActions.svelte";
 import FloatingTOC from "./FloatingTOC.astro";
 import ImmersiveReading from "./ImmersiveReading.astro";
 import ImmersiveTOC from "./ImmersiveTOC.astro";
@@ -26,9 +27,14 @@ const immersiveReadingEnabled =
       <ImmersiveTOC headings={headings ?? []} encrypted={encrypted} />
     </>
   )}
-  <BackToComment />
-  <BackToHome />
-  <BackToTop />
+  <div class="contents" transition:persist="floating-actions">
+    <FloatingActions
+      client:idle
+      homeUrl={url("/")}
+      backToHomeLabel={i18n(I18nKey.backToHome)}
+      backToTopLabel={i18n(I18nKey.cBackToTop)}
+    />
+  </div>
 </div>
 
 <style>

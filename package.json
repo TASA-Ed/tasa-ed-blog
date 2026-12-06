@@ -41,7 +41,6 @@
     "@iconify/utils": "^3.1.7",
     "@mermanjs/node": "0.11.0",
     "@napi-rs/wasm-runtime": "^1.2.7",
-    "@swup/astro": "^1.8.0",
     "@tailwindcss/typography": "^0.5.20",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",

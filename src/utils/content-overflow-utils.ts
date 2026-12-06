@@ -1,6 +1,6 @@
 /**
  * 内容溢出增强：KaTeX 显示公式滚动条、宽表格横向滚动容器。
- * 由 Layout.astro 与 Swup 内容替换时调用。
+ * 由 Layout.astro 与 ClientRouter 切页时调用。
  */
 
 function initCustomScrollbar(): void {

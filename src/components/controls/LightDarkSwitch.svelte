@@ -10,17 +10,6 @@
   import type { LIGHT_DARK_MODE } from "@/types/config.ts";
   import { applyThemeToDocument, getStoredTheme, setTheme } from "@/utils/setting-utils";
 
-  // Define Swup type for window object
-  interface SwupHooks {
-    on(event: string, callback: () => void): void;
-  }
-
-  interface SwupInstance {
-    hooks?: SwupHooks;
-  }
-
-  type WindowWithSwup = Window & { swup?: SwupInstance };
-
   let mode: LIGHT_DARK_MODE = $state(LIGHT_MODE);
   let displayedMode: LIGHT_DARK_MODE = $state(LIGHT_MODE); // 显示的实际主题（在system模式下会随系统变化）
 
@@ -58,35 +47,22 @@
       }
     }
 
-    // 如果是system模式，监听系统主题变化
-    if (storedTheme === SYSTEM_MODE) {
-      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      const handleSystemChange = () => {
+    // 监听系统主题变化（在 system 模式下同步图标）
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleSystemChange = () => {
+      if (mode === SYSTEM_MODE) {
         updateDisplayedMode();
-      };
-      mediaQuery.addEventListener("change", handleSystemChange);
-    }
+      }
+    };
+    mediaQuery.addEventListener("change", handleSystemChange);
 
-    // 添加Swup监听
-    const handleContentReplace = () => {
+    // ClientRouter 切页后同步主题状态
+    const handlePageLoad = () => {
       const newTheme = getStoredTheme();
       mode = newTheme;
       updateDisplayedMode();
     };
-
-    // 检查Swup是否已经加载
-    const win = window as WindowWithSwup;
-    if (win.swup?.hooks) {
-      win.swup.hooks.on("content:replace", handleContentReplace);
-    } else {
-      document.addEventListener("swup:enable", () => {
-        const w = window as WindowWithSwup;
-        if (w.swup?.hooks) {
-          w.swup.hooks.on("content:replace", handleContentReplace);
-        }
-      });
-    }
-
+    document.addEventListener("astro:page-load", handlePageLoad);
     // 监听主题变化事件
     const handleThemeChange = () => {
       // 只有当mode不是system模式时才更新mode
@@ -105,6 +81,8 @@
 
     // 清理函数
     return () => {
+      mediaQuery.removeEventListener("change", handleSystemChange);
+      document.removeEventListener("astro:page-load", handlePageLoad);
       window.removeEventListener("theme-change", handleThemeChange);
     };
   });

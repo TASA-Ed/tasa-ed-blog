@@ -91,7 +91,7 @@ export function initIconLoader(): void {
   // 初始化页面上现有的图标
   document.querySelectorAll("[data-icon-container]").forEach(initContainer);
 
-  // 复用单个 body observer，避免 Swup 切页重复调用 initIconLoader 时累积多个 observer
+  // 复用单个 body observer，避免切页重复调用 initIconLoader 时累积多个 observer
   bodyObserver?.disconnect();
   if (window.MutationObserver) {
     const observer = new MutationObserver((mutations) => {

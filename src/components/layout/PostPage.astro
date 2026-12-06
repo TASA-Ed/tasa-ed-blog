@@ -260,7 +260,7 @@ const coverPositionClass =
     container.style.height = `${Math.max(...colHeights)}px`;
   }
 
-  // 防止 Swup 切页重跑脚本时重复注册监听器（initLayout 由下方一次性监听器在切页时触发）
+  // 防止重复注册监听器（initLayout 由下方一次性监听器在切页时触发）
   if (!window.__postPageInit) {
     window.__postPageInit = true;
 

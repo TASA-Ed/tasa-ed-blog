@@ -6,7 +6,7 @@
  *   - 缩放控制栏（+、−、重置、全屏）
  *   - 双击放大/重置
  *   - 全屏 overlay（带独立缩放、Escape 关闭、自适应暗色背景）
- *   - 响应 astro:page-load（Swup）页面切换
+ *   - 响应 astro:page-load（ClientRouter）页面切换
  */
 (() => {
   if (window._diagramPanZoomInit) return;

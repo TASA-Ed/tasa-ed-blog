@@ -1,6 +1,6 @@
 /**
  * 触摸设备上的代码块复制按钮显形（从 MainGridLayout.astro 迁出）。
- * 委托到 document，swup 换页后无需重新绑定。
+ * 委托到 document，ClientRouter 换页后无需重新绑定。
  */
 export function initTouchCodeCopyReveal(): void {
   const CLASS = "ff-copy-revealed";

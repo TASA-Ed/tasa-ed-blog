@@ -122,22 +122,27 @@ const {
                 encrypted={encrypted}
             />
                     
-            {/* 主内容区包装器 - 包含静态栏位和swup容器，作为单个grid item */}
+            {/* 主内容区包装器 - 包含分类导航栏与主内容区，作为单个 grid item */}
             <div class={staticBarClass}>
-                {/* 分类导航栏 - 全站渲染并显示 */}
-                {shouldRenderCategoryBar && <div id="category-bar-wrapper"><CategoryBar currentPostCategory={postCategory} /></div>}
-                {/* 主内容区 - 始终渲染，确保 Swup 容器存在 */}
+                {/* 分类导航栏 - 跨页持久化，由 astro:before-preparation/astro:page-load 同步激活态 */}
+                {shouldRenderCategoryBar && (
+                    <div id="category-bar-wrapper" transition:persist="category-bar">
+                        <CategoryBar currentPostCategory={postCategory} />
+                    </div>
+                )}
+                {/* 主内容区 - 绑定 View Transitions 名称以实现平滑切页过渡 */}
                 <main
-                    id="swup-container"
+                    id="main-content"
                     class="transition-main"
+                    transition:name="main-content"
+                    transition:animate="none"
                     data-current-post-category={postCategory || ""}
                 >
-                {/* 为每个页面提供一个隐藏的h1标题，用于SEO和可访问性 */}
-                <h1 class="sr-only">{heading || title}</h1>
-                <div id="content-wrapper" class="onload-animation transition-leaving">
-                    <slot></slot>
-                </div>
-            </main>
+                    <h1 class="sr-only">{heading || title}</h1>
+                    <div id="content-wrapper" class="onload-animation">
+                        <slot></slot>
+                    </div>
+                </main>
             </div>
 
             <SidebarColumn

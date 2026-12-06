@@ -46,12 +46,8 @@ function clearColPositioning(...elements: (Element | null | undefined)[]): void 
 function applySingleColLayout(mainGrid: Element): void {
   for (const cls of GRID_COL_CLASSES) mainGrid.classList.remove(cls);
   mainGrid.classList.add("grid-cols-1");
-  const swupContainer = document.getElementById("swup-container");
-  clearColPositioning(
-    swupContainer,
-    swupContainer?.parentElement,
-    mainGrid.querySelector(".footer"),
-  );
+  const mainContent = document.getElementById("main-content");
+  clearColPositioning(mainContent, mainContent?.parentElement, mainGrid.querySelector(".footer"));
 }
 
 // 更新主网格的网格列数
@@ -93,26 +89,26 @@ export function updateMainGridCols(): void {
   for (const cls of GRID_COL_CLASSES) mainGrid.classList.remove(cls);
   for (const cls of newGridClasses.split(" ")) if (cls) mainGrid.classList.add(cls);
 
-  // position为right时，swup导航不会替换静态元素的class，需手动更新列定位
+  // position 为 right 时，持久化侧边栏场景下需手动同步列定位
   if (sidebarPosition === "right") {
     const rightSidebar = document.getElementById("right-sidebar");
-    const swupContainer = document.getElementById("swup-container");
-    const swupWrapper = swupContainer?.parentElement;
+    const mainContent = document.getElementById("main-content");
+    const contentWrapper = mainContent?.parentElement;
     const footer = mainGrid.querySelector(".footer");
 
     if (shouldBothSidebars) {
       // 文章页临时双侧栏：主内容移到第2列，右侧栏移到第3列，页脚居中
-      clearColPositioning(swupContainer, swupWrapper, footer);
-      swupContainer?.classList.add("md:col-start-2", "xl:col-start-2", "xl:col-end-3");
-      swupWrapper?.classList.add("md:col-start-2");
+      clearColPositioning(mainContent, contentWrapper, footer);
+      mainContent?.classList.add("md:col-start-2", "xl:col-start-2", "xl:col-end-3");
+      contentWrapper?.classList.add("md:col-start-2");
       rightSidebar?.classList.add("xl:col-start-3");
       footer?.classList.add("md:col-start-2", "xl:col-start-2");
     } else {
       // 非文章页：恢复2列布局定位（右侧栏保持 md:col-start-2 不变）
-      clearColPositioning(swupContainer, swupWrapper, footer);
+      clearColPositioning(mainContent, contentWrapper, footer);
       rightSidebar?.classList.remove("xl:col-start-3");
-      swupContainer?.classList.add("md:col-start-1");
-      swupWrapper?.classList.add("md:col-start-1");
+      mainContent?.classList.add("md:col-start-1");
+      contentWrapper?.classList.add("md:col-start-1");
       footer?.classList.add("md:col-start-1", "xl:col-start-1");
     }
   }
@@ -142,7 +138,7 @@ export function updateSidebarComponentsVisibility(): void {
     !isPostPage ? widget.classList.add("hidden") : widget.classList.remove("hidden");
   });
 
-  // 组件可见性变化后，重新读取 top 容器可见性并重算 sticky 间距，避免 swup 切页后残留旧间距
+  // 组件可见性变化后，重新读取 top 容器可见性并重算 sticky 间距，避免切页后残留旧间距
   refreshSidebarStickyState();
 }
 
@@ -158,7 +154,7 @@ export function refreshSidebarStickyState(): void {
     const hasVisibleTop = !!topContainer && topContainer.offsetHeight > 1;
     sidebarStickyState[side].hasVisibleTop = hasVisibleTop;
 
-    // swup 从非文章页切换到文章页时，top 容器可能残留 mb-4，需要按可见性动态修正
+    // 从非文章页切换到文章页时，top 容器可能残留 mb-4，需要按可见性动态修正
     if (topContainer) {
       if (hasVisibleTop) {
         topContainer.classList.add("mb-4");

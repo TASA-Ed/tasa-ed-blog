@@ -12,7 +12,7 @@ import { Icon } from "astro-icon/components";
 
 <script is:inline>
   (function () {
-    // 防止重复初始化（Swup 页面切换时可能重复执行）
+    // 防止重复初始化（跨 ClientRouter 导航复用持久化 DOM）
     if (window.__scrollDownIndicatorInit) return;
     window.__scrollDownIndicatorInit = true;
 
@@ -55,7 +55,7 @@ import { Icon } from "astro-icon/components";
       var overlap = getToolbarOverlap() || 48; // visualViewport 无法反映底部栏时的兜底高度
       indicator.style.setProperty(
         "bottom",
-        TARGET_CLEARANCE + overlap + "px",
+        `${TARGET_CLEARANCE + overlap  }px`,
         "important",
       );
     }

@@ -21,7 +21,7 @@
     license?: { spdx_id?: string } | null;
   }
 
-  // 一次会话内每个 repo 只做一次请求：inflight 去重并发，done 防止 Swup 切页重复请求
+  // 一次会话内每个 repo 只做一次请求：inflight 去重并发，done 防止切页重复请求
   const inflight = new Map<string, Promise<GithubApiRepo | null>>();
   const done = new Set<string>();
 
@@ -141,7 +141,7 @@
 
   function init(): void {
     enhanceCards();
-    document.addEventListener("swup:content:replace", () => {
+    document.addEventListener("astro:page-load", () => {
       requestAnimationFrame(enhanceCards);
     });
     document.addEventListener("password:decrypted", () => {

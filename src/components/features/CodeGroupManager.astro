@@ -2,7 +2,7 @@
 // Tab 代码块（rehype-code-group）交互管理器
 //
 // 插件自带的脚本依赖 DOMContentLoaded 并为每个代码组单独绑定事件，
-// Swup 跳转后该事件不再触发，标签会失效。
+// ClientRouter 跳转后 DOMContentLoaded 不再触发，因此用文档级事件委托保持标签可用。
 // 这里改用挂在 document 上的事件委托兜底：跳转后无需重新初始化，
 // 且与插件脚本的行为一致（幂等），两者同时存在也不会冲突。
 ---

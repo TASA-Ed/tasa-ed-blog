@@ -1,6 +1,7 @@
 <script lang="ts">
   import I18nKey from "@/i18n/i18nKey";
   import { i18n } from "@/i18n/translation";
+  import { navigateToPage } from "@/utils/navigation-utils";
 
   interface Props {
     /**
@@ -57,12 +58,7 @@
 
     const href = page === 1 && hrefFirst ? hrefFirst : hrefTemplate.replace("{page}", String(page));
 
-    // 有 Swup 就走 SPA 过渡，没有再退回整页跳转
-    if (window.swup) {
-      window.swup.navigate(href);
-    } else {
-      window.location.href = href;
-    }
+    navigateToPage(href);
   }
 
   function submit() {

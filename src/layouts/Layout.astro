@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import CodeGroupManager from "@components/features/CodeGroupManager.astro";
 import FancyboxManager from "@components/features/FancyboxManager.astro";
 import FontSetup from "@components/features/FontSetup.astro";
@@ -61,9 +62,8 @@ let {
 	hasWallpaper = false,
 } = Astro.props;
 
-// apply a class to the body element to decide the height of the banner, only used for initial page load
-// Swup can update the body for each page visit, but it's after the page transition, causing a delay for banner height change
-// so use Swup hooks instead to change the height immediately when a link is clicked
+// apply a class to the body element to decide the height of the banner;
+// ClientRouter updates body on swap, and astro:before-swap preserves runtime prefs before snapshot
 const isHomePageCheck = isHomePage(Astro.url.pathname);
 
 // defines global css variables
@@ -253,6 +253,8 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
         }}
       >
         (function() {
+          if (window.__fireflyNoReferrerObserverInit) return;
+          window.__fireflyNoReferrerObserverInit = true;
           const domains = JSON.parse(noReferrerDomains);
 
           // 域名匹配函数，支持通配符
@@ -402,7 +404,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
       );
 
       // 初始化期间禁用 content-panel/wrapper 过渡，避免加载时布局/变量变化产生内容移动动画；
-      // load 后移除（仅首次设置，swup 切页重跑脚本时不再重复）。布局已由 CSS 接管，无需 rAF 校正
+      // load 后移除（仅首次设置，导航重跑脚本时不再重复）。布局已由 CSS 接管，无需 rAF 校正
       if (!window.__fireflyLayoutTransitionGuard) {
         window.__fireflyLayoutTransitionGuard = true;
         document.documentElement.setAttribute("data-layout-init", "");
@@ -455,6 +457,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 
     <!-- Font Setup (Astro Font API) -->
     <FontSetup />
+    <ClientRouter />
   </head>
   <body
     class="min-h-screen"
@@ -480,7 +483,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
       })();
     </script>
 
-    <div id="progress-bar"></div>
+    <div id="progress-bar" transition:persist="progress-bar"></div>
 
     {/* 卡片样式：根据 localStorage 覆盖默认配置 */}
     <script is:inline define:vars={{
@@ -501,7 +504,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     </script>
 
     <!-- 页面顶部渐变高光效果 - 只在full和semifull模式下显示 -->
-    {shouldShowTopHighlight && <div class="top-gradient-highlight" />}
+    {shouldShowTopHighlight && <div class="top-gradient-highlight" transition:persist="top-gradient-highlight" />}
     <ConfigCarrier />
     <slot />
     <WavesEffect />

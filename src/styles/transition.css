@@ -1,67 +1,117 @@
 /* ==========================================================================
-   Page Transition Animations (Swup) & Global Animations
+   Page Transition Animations (Web View Transitions API) & Global Animations
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Swup Page Transitions
+   1. Native View Transitions API (Astro ClientRouter)
    -------------------------------------------------------------------------- */
 
-/* Main Content Transition */
-.transition-main {
-    transition: 
-        opacity 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-        transform 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+@keyframes vt-fade-out-up {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-1.25rem);
+    }
 }
 
-/* Leaving Animation */
-.transition-leaving {
-    transition:
-        transform 120ms cubic-bezier(0.55, 0.055, 0.675, 0.19),
-        opacity 120ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+@keyframes vt-fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(1.25rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* 切页期间将过渡元素提升到合成层，避免移动端动画在主线程绘制掉帧卡顿 */
-html.is-changing .transition-main,
-html.is-animating .transition-main,
-html.is-animating.is-leaving .transition-leaving {
-    will-change: transform, opacity;
+@keyframes vt-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
 }
 
-/* State: Changing (Swup) */
-html.is-changing .transition-main {
-    transition: 
-        opacity 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-        transform 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+@keyframes vt-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-html.is-leaving .transition-main {
-    transition: 
-        opacity 120ms cubic-bezier(0.55, 0.055, 0.675, 0.19),
-        transform 120ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+/* 根视图直接切换，禁止对整页做跨页淡入淡出或位移 */
+::view-transition-group(root) {
+    animation: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+    display: none;
 }
 
-/* State: Animating (Entering) */
-html.is-animating .transition-main {
-    opacity: 0;
-    transform: translateY(2rem);
+/* 保持顶部固定导航栏在 View Transition 期间处于最顶层且无快照动画，避免下方主内容淡出/上移时覆盖导航栏 */
+::view-transition-group(navbar-top) {
+    z-index: 100;
+    animation: none;
+}
+::view-transition-old(navbar-top) {
+    display: none;
+}
+::view-transition-new(navbar-top) {
+    animation: none;
+    mix-blend-mode: normal;
 }
 
-/* State: Leaving */
-html.is-animating.is-leaving .transition-leaving {
-    transform: translateY(-2rem);
-    opacity: 0;
+/* 仅对主内容区与动态侧栏做轻量淡入/上移过渡；禁用默认 group 几何拉伸与 plus-lighter 混合 */
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(main-content),
+    ::view-transition-group(left-sidebar-dynamic),
+    ::view-transition-group(right-sidebar-dynamic) {
+        animation: none;
+    }
+
+    ::view-transition-old(main-content),
+    ::view-transition-new(main-content),
+    ::view-transition-old(left-sidebar-dynamic),
+    ::view-transition-new(left-sidebar-dynamic),
+    ::view-transition-old(right-sidebar-dynamic),
+    ::view-transition-new(right-sidebar-dynamic) {
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(main-content) {
+        animation: 120ms cubic-bezier(0.55, 0.055, 0.675, 0.19) both vt-fade-out-up;
+        overflow: clip;
+    }
+    ::view-transition-new(main-content) {
+        animation: 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both vt-fade-in-up;
+        overflow: clip;
+    }
+
+    ::view-transition-old(left-sidebar-dynamic),
+    ::view-transition-old(right-sidebar-dynamic) {
+        animation: 120ms ease-out both vt-fade-out;
+    }
+    ::view-transition-new(left-sidebar-dynamic),
+    ::view-transition-new(right-sidebar-dynamic) {
+        animation: 180ms ease-out both vt-fade-in;
+    }
 }
 
-/* Swup Fade Fallback */
-html.is-changing .transition-swup-fade {
-    transition: all 120ms ease-out;
+/* 显式兜底：用户偏好减少动态效果时立即切换，同时禁用 onload-animation 避免切页闪烁 */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+    .onload-animation {
+        opacity: 1 !important;
+        animation: none !important;
+    }
 }
-
-html.is-animating .transition-swup-fade {
-    opacity: 0;
-    transform: translateY(1rem);
-}
-
 /* --------------------------------------------------------------------------
    2. Keyframes
    -------------------------------------------------------------------------- */
@@ -81,9 +131,16 @@ html.is-animating .transition-swup-fade {
    3. Onload Animations
    -------------------------------------------------------------------------- */
 
+/* 仅首次整页加载或有动态偏好时播放 onload 进场动画；ClientRouter 切页期间主内容由 View Transitions 接管，避免叠加二次闪烁 */
 .onload-animation {
     opacity: 0;
     animation: fade-in-up 120ms ease-out forwards;
+}
+
+html[data-astro-transition] .onload-animation,
+html.is-client-navigated .onload-animation {
+    opacity: 1;
+    animation: none;
 }
 
 /* 渐进式动画延迟 */

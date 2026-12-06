@@ -181,11 +181,10 @@ const stats = [
   // 页面加载时更新
   updateDynamicStats();
 
-  // 防止 Swup 切页重跑脚本时重复注册监听器
+  // 防止重复注册监听器
   if (!window.__siteStatsInit) {
     window.__siteStatsInit = true;
-    // 页面切换时重新更新
-    document.addEventListener("swup:contentReplaced", () => {
+    document.addEventListener("astro:page-load", () => {
       setTimeout(updateDynamicStats, 100);
     });
   }

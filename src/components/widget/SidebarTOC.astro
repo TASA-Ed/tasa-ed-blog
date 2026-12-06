@@ -95,7 +95,7 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
     };
   }
 
-  // 侧栏目录在 #right-sidebar-static 内，不是 swup 容器：站内导航后其 DOM 不被替换。
+  // 侧栏目录在 #right-sidebar-static 内（transition:persist）：站内导航后其 DOM 不被替换。
   // attach() 内部会校验现有锚点是否属于当前正文——新鲜则直接附着（首屏 SSR），
   // 过时或缺失（导航后/加密解密后）则自动回退 DOM 遍历重建，无需在此区分场景。
   function initSidebarTOC() {
@@ -122,7 +122,7 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
     }
   }
 
-  // 防止 Swup 切页重跑脚本时重复注册监听器（initSidebarTOC 由下方一次性监听器在切页时触发）
+  // 防止重复注册监听器（initSidebarTOC 由下方一次性监听器在切页时触发）
   if (!window.__sidebarTOCInit) {
     window.__sidebarTOCInit = true;
 
@@ -134,10 +134,6 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
       initSidebarTOC();
     }
 
-    // 页面切换时重新初始化
-    document.addEventListener("swup:contentReplaced", () => {
-      setTimeout(initSidebarTOC, 100);
-    });
 
     // Astro 页面切换事件
     document.addEventListener("astro:page-load", () => {

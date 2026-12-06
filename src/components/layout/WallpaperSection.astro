@@ -43,6 +43,7 @@ const wallpaperPosition = state.isFullscreenMode
                     `effect-${state.bannerCarouselEffect}`,
                 ]}
                 id="banner-images-container"
+                transition:persist="banner-images-container"
                 style={`z-index: 5; --carousel-interval: ${state.bannerCarouselInterval}ms`}
                 data-carousel-enabled={state.bannerCarouselEnabledDefault}
                 data-carousel-switchable={state.bannerCarouselSwitchable}
@@ -135,7 +136,7 @@ const wallpaperPosition = state.isFullscreenMode
             </div>
         ) : (
             /* 单图模式 */
-            <div class="relative h-full w-full" id="banner-images-container">
+            <div class="relative h-full w-full" id="banner-images-container" transition:persist="banner-images-container">
                 {/* 两侧都放在 <template> 里，由下面的脚本按 matchMedia 只实例化匹配的那一侧，
             避免桌面端白下一张手机图（display:none 挡不住 loading="eager"） */}
                 {backgroundImages.mobile.length > 0 && (
@@ -212,13 +213,13 @@ const wallpaperPosition = state.isFullscreenMode
         )}
 
         <!-- 壁纸轮播脚本（基于 CSS transition） -->
-        {state.hasMultipleImages && <script is:inline data-swup-ignore-script>
+        {state.hasMultipleImages && <script is:inline>
             (function initBannerCarousel() {
                 var container = document.getElementById(
                     "banner-images-container",
                 );
-                if (!container) return;
-
+                if (!container || container.dataset.wallpaperInit === "true") return;
+                container.dataset.wallpaperInit = "true";
                 var WALLPAPER_BANNER = "banner";
                 var interval = Number.parseInt(
                     container.dataset.carouselInterval || "5000",
@@ -552,13 +553,13 @@ const wallpaperPosition = state.isFullscreenMode
         </script>}
 
         <!-- 单图模式：只实例化当前断点匹配的那一侧 -->
-        {!state.hasMultipleImages && <script is:inline data-swup-ignore-script>
+        {!state.hasMultipleImages && <script is:inline>
             (function initBannerSingle() {
                 var container = document.getElementById(
                     "banner-images-container",
                 );
-                if (!container) return;
-
+                if (!container || container.dataset.wallpaperInit === "true") return;
+                container.dataset.wallpaperInit = "true";
                 function materialize(slot, high) {
                     var tpl = slot.querySelector("template");
                     if (!tpl) return;
@@ -643,7 +644,7 @@ const wallpaperPosition = state.isFullscreenMode
 
         <div
             id="banner-overlay-container"
-            class="absolute inset-0 z-20 pointer-events-none transition-swup-fade"
+            class="absolute inset-0 z-20 pointer-events-none"
         >
             {" "}
             <!-- Home page text overlay - 始终渲染以便切换模式时控制显示 -->
@@ -672,10 +673,11 @@ const wallpaperPosition = state.isFullscreenMode
         </div>
 
         <!-- Fullscreen 模式下显示向下滚动指示器（仅首页显示；放在 overlay 容器外，避免被标题视差 transform 带离）。
-         始终渲染：壁纸区在 Swup 容器外、切页不重渲染，若首开非首页则指示器不会出现。
          是否显示交给 CSS（body.is-home + fullscreen 模式才 display:flex） -->
         {(state.isFullscreenMode || state.isWallpaperSwitchable) && (
-            <ScrollDownIndicator />
+            <div transition:persist="scroll-down-indicator">
+                <ScrollDownIndicator />
+            </div>
         )}
 
         <!-- Water waves effect - 如果允许切换或任一设备启用则渲染 -->
@@ -684,6 +686,7 @@ const wallpaperPosition = state.isFullscreenMode
                 class={`waves absolute -bottom-px h-[10vh] max-h-37.5 min-h-12.5 w-full md:h-[15vh]
         ${!state.wavesEnabledOnMobile ? "hidden" : ""} ${!state.wavesEnabledOnDesktop ? "md:hidden" : ""} ${state.wavesEnabledOnDesktop ? "md:block" : ""}`}
                 id="header-waves"
+                transition:persist="header-waves"
                 style="transform: translateZ(0);"
             >
                 <!-- 静态占位波浪:随 HTML 首帧渲染,先于壁纸出现避免闪烁;由 WavesEffect.astro 动画 canvas 无缝接管后隐藏 -->
@@ -745,15 +748,3 @@ const wallpaperPosition = state.isFullscreenMode
     </div>
 )}
 
-{/* 当壁纸未渲染时，添加空的 Swup 占位容器，避免 Swup 找不到容器而回退为整页加载 */}
-{!(
-    state.isWallpaperSwitchable ||
-    state.isBannerMode ||
-    state.isFullscreenMode ||
-    state.isOverlayMode
-) && (
-    <>
-        <div id="banner-overlay-container" class="hidden"></div>
-        <div id="banner-dim-container" class="hidden"></div>
-    </>
-)}

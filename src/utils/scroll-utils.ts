@@ -3,19 +3,18 @@ import { BANNER_HEIGHT, BANNER_HEIGHT_HOME, BANNER_HEIGHT_NON_HOME } from "@/con
 import { isBannerMode, isFullscreenMode } from "@/utils/banner-utils";
 import { updateSidebarStickySpacing } from "@/utils/grid-layout-utils";
 
-const backToTopBtn = document.getElementById("back-to-top-btn");
-const toc = document.getElementById("toc-wrapper");
-const navbar = document.getElementById("navbar-wrapper");
-
 // 动态导航栏：记录上一次滚动位置，用于判断滚动方向（下滑隐藏 / 上滑显示）
 let lastScrollTop = 0;
 
-/** 优化的滚动处理函数（从 Layout.astro 迁出；visit:end 切页后也会调用） */
+/** 优化的滚动处理函数（从 Layout.astro 迁出；切页后也会调用） */
 export function scrollFunction(): void {
   if (document.documentElement.classList.contains("is-page-transitioning")) {
     return;
   }
 
+  const backToTopBtn = document.getElementById("back-to-top-btn");
+  const toc = document.getElementById("toc-wrapper");
+  const navbar = document.getElementById("navbar-wrapper");
   const scrollTop = document.documentElement.scrollTop;
   const bannerHeight = window.innerHeight * (BANNER_HEIGHT / 100);
   const navbarElement = document.getElementById("navbar");
@@ -57,7 +56,9 @@ export function scrollFunction(): void {
     operations.push(() => {
       const isHome = document.body.classList.contains("is-home");
       const heroBoundary = isFullscreenMode()
-        ? isHome ? window.innerHeight : 0
+        ? isHome
+          ? window.innerHeight
+          : 0
         : isBannerMode()
           ? window.innerHeight * ((isHome ? BANNER_HEIGHT_HOME : BANNER_HEIGHT_NON_HOME) / 100)
           : 0;

@@ -76,11 +76,11 @@ export function getSearchUrl(query: string): string {
 // 避免 ?tag=/?category=/?q= 这类服务端渲染下会被写进 Astro.url 的重复内容 URL
 // 自我 canonical。分页（/2/）、文章页等无查询串的路径保持原样。
 export function getCanonicalUrl(urlObj: URL): string {
-	const pathname = urlObj.pathname;
-	if (pathname === "/archive/" || pathname === "/search/") {
-		return new URL(pathname, urlObj.origin).toString();
-	}
-	return urlObj.toString();
+  const pathname = urlObj.pathname;
+  if (pathname === "/archive/" || pathname === "/search/") {
+    return new URL(pathname, urlObj.origin).toString();
+  }
+  return urlObj.toString();
 }
 
 export function url(path: string): string {

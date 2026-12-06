@@ -58,7 +58,7 @@ html[data-wallpaper-mode="fullscreen"][data-fullscreen-layout="classic"] body.im
 /* 内容容器也统一为 0 顶部内边距/外边距，避免壁纸模式残留的偏移 */
 body.immersive-reading #main-grid,
 body.immersive-reading #content-wrapper,
-body.immersive-reading #swup-container {
+body.immersive-reading #main-content {
 	margin-top: 0 !important;
 	padding-top: 0 !important;
 }

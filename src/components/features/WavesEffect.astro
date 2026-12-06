@@ -327,7 +327,7 @@
 
 	// ===========================================================================
 	// 入口:幂等初始化
-	// 守卫确保 Swup 切页重跑模块化脚本时不会重复初始化或重复注册监听器
+	// 守卫确保模块脚本只初始化一次
 	// ===========================================================================
 	(function setupWaves() {
 		if (window.wavesInitialized) {
@@ -337,19 +337,15 @@
 
 		initWaves();
 
-		// 防御性重校验:Swup 切页后若 canvas 脱离 DOM(容器被意外替换),则重建。
-		// 当前 #header-waves 不在 Swup 容器内、跨导航持久存在,正常是 no-op。
-		try {
-			window.swup?.hooks?.on?.("content:replace", () => {
-				const mgr = window.wavesManager;
-				const canvas = mgr?.canvas;
-				if (canvas && !canvas.isConnected) {
-					mgr.stop();
-					void mgr.init();
-				}
-			});
-		} catch {
-			// swup 未就绪则跳过(仅防御)
-		}
+		// 防御性重校验: ClientRouter 切页后若 canvas 脱离 DOM(容器未被持久化或被替换),则重建。
+		// 当前 #header-waves 带有 transition:persist 跨导航持久存在,正常是 no-op。
+		document.addEventListener("astro:page-load", () => {
+			const mgr = window.wavesManager;
+			const canvas = mgr?.canvas;
+			if (canvas && !canvas.isConnected) {
+				mgr.stop();
+				void mgr.init();
+			}
+		});
 	})();
 </script>

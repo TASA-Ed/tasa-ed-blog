@@ -84,7 +84,7 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
             const subtitles = JSON.parse(subtitlesData);
             // Only randomize if it's an array and typewriter is NOT enabled (check for typewriter class)
             if (Array.isArray(subtitles) && subtitles.length > 0 && !subtitleElement.querySelector('.typewriter')) {
-                // Use a global variable to persist the subtitle across Swup navigations
+                // Use a global variable to persist the subtitle across ClientRouter navigations
                 // This variable will be reset on full page reload (F5), meeting the requirement
                 if (!window.fireflyCachedSubtitle) {
                     const randomIndex = Math.floor(Math.random() * subtitles.length);

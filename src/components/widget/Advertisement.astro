@@ -135,7 +135,7 @@ const useContentPadding = !adConfig.padding;
   </div>
 </WidgetLayout>
 
-<script is:inline data-swup-ignore-script define:vars={{ widgetId, displayCount: adConfig.displayCount ?? -1, isClosable: !!adConfig.closable }}>
+<script is:inline define:vars={{ widgetId, displayCount: adConfig.displayCount ?? -1, isClosable: !!adConfig.closable }}>
   function initAd() {
     var widget = document.getElementById(widgetId);
     if (!widget) return;
@@ -178,10 +178,9 @@ const useContentPadding = !adConfig.padding;
   }
 
   initAd();
-  // 防止 Swup 切页重跑脚本时重复注册监听器（此脚本的 data-swup-ignore-script 在 define:vars 构建时可能丢失）
   if (!window.__advertisementInit) {
     window.__advertisementInit = true;
-    document.addEventListener("swup:contentReplaced", function () {
+    document.addEventListener("astro:page-load", function () {
       setTimeout(initAd, 100);
     });
   }

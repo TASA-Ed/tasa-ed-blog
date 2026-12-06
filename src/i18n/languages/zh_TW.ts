@@ -301,10 +301,10 @@ export const zh_TW: Translation = {
 
   // 自定义
   [Key.cBackToTop]: "返回頂部",
-	// 沉浸閱讀
-	[Key.immersiveReading]: "沉浸閱讀",
-	[Key.enterImmersiveReading]: "進入沉浸閱讀",
-	[Key.exitImmersiveReading]: "退出沉浸閱讀",
-	[Key.tocExpand]: "展開目錄",
-	[Key.tocCollapse]: "摺疊目錄",
+  // 沉浸閱讀
+  [Key.immersiveReading]: "沉浸閱讀",
+  [Key.enterImmersiveReading]: "進入沉浸閱讀",
+  [Key.exitImmersiveReading]: "退出沉浸閱讀",
+  [Key.tocExpand]: "展開目錄",
+  [Key.tocCollapse]: "摺疊目錄",
 };

@@ -6,11 +6,11 @@ import { siteConfig } from "./siteConfig"; // 站点基础配置（用于派生 
 
 /** 解析导航栏模式：navbarMode 优先，否则按旧 stickyNavbar 兼容映射（true→fixed，false→static） */
 export function resolveNavbarMode(navbar: {
-	navbarMode?: NavbarMode;
-	stickyNavbar?: boolean;
+  navbarMode?: NavbarMode;
+  stickyNavbar?: boolean;
 }): NavbarMode {
-	if (navbar.navbarMode) return navbar.navbarMode;
-	return navbar.stickyNavbar === false ? "static" : "fixed";
+  if (navbar.navbarMode) return navbar.navbarMode;
+  return navbar.stickyNavbar === false ? "static" : "fixed";
 }
 
 /** 当前导航栏模式（已按 navbarMode / 旧 stickyNavbar 解析），供各消费方统一读取 */

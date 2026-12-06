@@ -74,30 +74,19 @@ const config = {
         }
     }
 
-    // 页面加载时初始化
-    document.addEventListener("DOMContentLoaded", initTwikoo);
-
-    // Swup 页面切换后重新初始化
-    if (window.swup && window.swup.hooks) {
-        window.swup.hooks.on("content:replace", function () {
-            setTimeout(initTwikoo, 200);
+    // 首次加载与 Astro ClientRouter 切页均触发 astro:page-load
+    if (!window.__twikooInit) {
+        window.__twikooInit = true;
+        document.addEventListener("astro:page-load", () => {
+            if (document.getElementById("tcomment")) {
+                setTimeout(initTwikoo, 120);
+            }
         });
-    } else {
-        document.addEventListener("swup:enable", function () {
-            if (window.swup && window.swup.hooks) {
-                window.swup.hooks.on("content:replace", function () {
-                    setTimeout(initTwikoo, 200);
-                });
+        // 自定义事件监听
+        document.addEventListener("firefly:page:loaded", function () {
+            if (document.getElementById("tcomment")) {
+                initTwikoo();
             }
         });
     }
-
-    // 自定义事件监听
-    document.addEventListener("firefly:page:loaded", function () {
-        const commentEl = document.getElementById("tcomment");
-        if (commentEl) {
-            console.log("[Twikoo] Re-initializing via custom event");
-            initTwikoo();
-        }
-    });
 </script>

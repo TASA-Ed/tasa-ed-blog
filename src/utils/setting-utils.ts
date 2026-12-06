@@ -229,7 +229,7 @@ export function initThemeListener(): void {
 /**
  * 同步首页标题显示（hidden 类）：首页 + banner/fullscreen 模式显示标题，其余情况隐藏。
  * SSR 按 config 默认模式渲染 hidden（默认 overlay/none 时带 hidden），而模式可运行时切换、
- * 页面也会经 Swup 切换（body.is-home 变化），因此需要按当前 mode + 是否首页重新计算。
+ * 页面也会经 ClientRouter 切换（body.is-home 变化），因此需要按当前 mode + 是否首页重新计算。
  * 标题开关（user-hidden 类）独立控制，不受影响。
  */
 export function syncBannerHomeTextVisibility(): void {
@@ -247,8 +247,11 @@ export function getDefaultFullscreenLayout(): FullscreenWallpaperLayout {
 
 export function getStoredFullscreenLayout(): FullscreenWallpaperLayout {
   const defaultLayout = getDefaultFullscreenLayout();
-  if (!displaySettingsConfig.fullscreenLayoutSwitchable ||
-      typeof localStorage === "undefined" || typeof localStorage.getItem !== "function") {
+  if (
+    !displaySettingsConfig.fullscreenLayoutSwitchable ||
+    typeof localStorage === "undefined" ||
+    typeof localStorage.getItem !== "function"
+  ) {
     return defaultLayout;
   }
   const stored = localStorage.getItem("fullscreenLayout");
@@ -267,8 +270,8 @@ export function applyFullscreenLayoutToDocument(
   }
   html.setAttribute("data-fullscreen-layout", layout);
   const mode = html.getAttribute("data-wallpaper-mode");
-  const transparent = mode === WALLPAPER_OVERLAY ||
-    (mode === WALLPAPER_FULLSCREEN && layout === "hero");
+  const transparent =
+    mode === WALLPAPER_OVERLAY || (mode === WALLPAPER_FULLSCREEN && layout === "hero");
   document.body?.classList.toggle("wallpaper-transparent", transparent);
   window.dispatchEvent(new CustomEvent("fullscreenLayoutChange", { detail: { layout } }));
 }
@@ -295,8 +298,8 @@ export function applyWallpaperModeToDocument(mode: WALLPAPER_MODE, animate = tru
   // 首页标题显示：按当前模式及页面同步 hidden 类。
   syncBannerHomeTextVisibility();
 
-  const transparent = mode === WALLPAPER_OVERLAY ||
-    (mode === WALLPAPER_FULLSCREEN && isHeroFullscreen);
+  const transparent =
+    mode === WALLPAPER_OVERLAY || (mode === WALLPAPER_FULLSCREEN && isHeroFullscreen);
   document.body.classList.toggle("wallpaper-transparent", transparent);
 
   updateNavbarTransparency(mode);

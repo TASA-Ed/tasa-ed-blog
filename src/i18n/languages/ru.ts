@@ -306,10 +306,10 @@ export const ru: Translation = {
 
   // 自定义
   [Key.cBackToTop]: "Вернуться к началу",
-	// Чтение без отвлечений
-	[Key.immersiveReading]: "Чтение без отвлечений",
-	[Key.enterImmersiveReading]: "Войти в режим чтения",
-	[Key.exitImmersiveReading]: "Выйти из режима чтения",
-	[Key.tocExpand]: "Развернуть оглавление",
-	[Key.tocCollapse]: "Свернуть оглавление",
+  // Чтение без отвлечений
+  [Key.immersiveReading]: "Чтение без отвлечений",
+  [Key.enterImmersiveReading]: "Войти в режим чтения",
+  [Key.exitImmersiveReading]: "Выйти из режима чтения",
+  [Key.tocExpand]: "Развернуть оглавление",
+  [Key.tocCollapse]: "Свернуть оглавление",
 };

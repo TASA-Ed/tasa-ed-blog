@@ -193,7 +193,7 @@ const hideSidebarOnPostPage =
 
   // 设置自动关闭功能
   function setupAutoClose() {
-    // 防止 Swup 切页重跑脚本时重复注册监听器
+    // 防止重复注册监听器
     if (window.__floatingTOCAutoCloseInit) return;
     window.__floatingTOCAutoCloseInit = true;
     // 监听页面卸载和隐藏
@@ -347,12 +347,7 @@ const hideSidebarOnPostPage =
   if (typeof window !== "undefined" && !window.floatingTOCListenersInitialized) {
     window.floatingTOCListenersInitialized = true;
 
-    // Swup 路由切换
-    document.addEventListener("swup:contentReplaced", () => {
-      setTimeout(initFloatingTOC, 100);
-    });
-    
-    // Astro 页面切换事件
+    // Astro ClientRouter 页面切换事件
     document.addEventListener("astro:page-load", () => {
       setTimeout(initFloatingTOC, 100);
     });

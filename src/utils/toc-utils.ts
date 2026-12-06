@@ -366,7 +366,7 @@ export class TOCManager {
 
   /**
    * 判断现有锚点是否与当前正文的目录完全一致（避免站内导航后侧栏 DOM 未被
-   * swup 替换、仍显示上一篇目录的情况）。用与 SSR 相同的算法从当前正文算出
+   * 持久化侧边栏、仍显示上一篇目录的情况）。用与 SSR 相同的算法从当前正文算出
    * 期望 id 序列并逐一比对——不同文章即使共用个别标题名也不会误判。
    */
   private anchorsMatchCurrentContent(anchors: HTMLElement[]): boolean {
@@ -379,7 +379,7 @@ export class TOCManager {
 
   /**
    * 附着到已有的服务端渲染锚点上（不重新生成列表），只绑定滚动高亮/点击。
-   * 若没有 SSR 锚点、或锚点属于上一篇文章（侧栏未被 swup 替换），回退到 render()。
+   * 若没有 SSR 锚点、或锚点属于上一篇文章（侧边栏持久化未替换），回退到 render()。
    */
   public attach(): void {
     const tocContent = document.getElementById(this.contentId);

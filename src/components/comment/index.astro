@@ -57,7 +57,7 @@ let commentService: string = commentConfig?.type || "none";
       <!-- 评论内容区域 -->
       <div class="relative z-10 pl-2 pr-2">
         {commentService === "twikoo" && <Twikoo path={path} />}
-        {commentService === "waline" && <Waline client:load path={url} />}
+        {commentService === "waline" && <Waline client:visible path={url} />}
         {commentService === "giscus" && <Giscus />}
         {commentService === "disqus" && <Disqus identifier={slug} url={url} title={customTitle || postTitle || slug} />}
           {commentService === "artalk" && <Artalk path={path} />}

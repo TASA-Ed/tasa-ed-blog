@@ -163,20 +163,9 @@ const recentPosts = posts.slice(0, 6);
             });
         }
 
-        // 立即初始化（支持直接访问页面和刷新）
-        if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", initRssCopy);
-        } else {
-            // DOM 已加载，直接初始化
+        // 首次加载与 Astro ClientRouter 切页均触发 astro:page-load
+        document.addEventListener("astro:page-load", () => {
             setTimeout(initRssCopy, 0);
-        }
-
-        // 支持 Swup 客户端路由（如果存在）
-        if (typeof window !== "undefined" && (window as any).swup) {
-            (window as any).swup.hooks.on("content:replace", () => {
-                // 延迟执行以确保 DOM 已更新
-                setTimeout(initRssCopy, 100);
-            });
-        }
+        });
     </script>
 </MainGridLayout>

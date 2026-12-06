@@ -167,7 +167,7 @@ const foldOnFilter = collapseAllButFirst;
   class ArchivePanel extends HTMLElement {
     constructor() {
       super();
-      // 避免 swup 重复初始化
+      // 避免重复初始化
       if (this.dataset.initialized === "true") return;
       this.dataset.initialized = "true";
       this.init();
@@ -347,7 +347,7 @@ const foldOnFilter = collapseAllButFirst;
           content.hidden = willCollapse;
           toggle.setAttribute("aria-expanded", willCollapse ? "false" : "true");
 
-          // 用 Web Animations API 做旋转动画，绕开 Swup 对 CSS transition 的干扰
+          // 用 Web Animations API 做旋转动画
           if (arrow) {
             requestAnimationFrame(() => {
               arrow.animate(

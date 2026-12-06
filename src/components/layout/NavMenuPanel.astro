@@ -11,7 +11,7 @@ interface Props {
 const processedLinks = Astro.props.links;
 const navTitle = siteConfig.navbar.title || siteConfig.title;
 ---
-<div id="nav-menu-panel" class:list={["float-panel-closed fixed inset-0 z-1100"]} data-floating-panel data-floating-panel-trigger="nav-menu-switch" data-floating-panel-scroll-lock inert aria-hidden="true">
+<div id="nav-menu-panel" transition:persist="nav-menu-panel" class:list={["float-panel-closed fixed inset-0 z-1100"]} data-floating-panel data-floating-panel-trigger="nav-menu-switch" data-floating-panel-scroll-lock inert aria-hidden="true">
     <!-- 遮罩（scrim）：点击关闭 -->
     <div class="mobile-menu-scrim" aria-hidden="true"></div>
     <!-- 抽屉：MD3 侧边导航，右侧滑入，占满整高，内部滚动 -->
@@ -313,11 +313,10 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
         markActiveNav();
     });
 
-    // 当前页高亮 + 含当前页的父级自动展开（Swup 切页后重扫）
+    // 当前页高亮 + 含当前页的父级自动展开（ClientRouter 切页后重扫）
     document.addEventListener("astro:page-load", markActiveNav);
-    document.addEventListener("swup:contentReplaced", markActiveNav);
 
-    // 遮罩点击 / 关闭按钮：文档级委托监听，跨 Swup 替换也有效
+    // 遮罩点击 / 关闭按钮：文档级委托监听
     document.addEventListener("click", (e) => {
         const t = e.target;
         if (t instanceof Element && t.closest(".mobile-menu-scrim, .mobile-menu-close")) {
@@ -325,8 +324,8 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
         }
     });
 
-    // 点击抽屉内的导航链接后关闭抽屉：内部链接走 Swup 切页、外部链接另开新标签页，
-    // 两种情况都该收起来。面板在 swup 容器外、跨页持久存在（MainGridLayout 里是 body 直系子元素），
+    // 点击抽屉内的导航链接后关闭抽屉：内部链接走 ClientRouter 切页、外部链接另开新标签页，
+    // 两种情况都该收起来。面板跨页持久存在（transition:persist），
     // 不主动关的话切页后抽屉会一直开着。仅匹配 <a>，手风琴触发器是 <button>，触发展开时不关。
     document.addEventListener("click", (e) => {
         const t = e.target;

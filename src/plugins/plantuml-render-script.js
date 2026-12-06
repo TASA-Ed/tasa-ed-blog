@@ -5,9 +5,9 @@
  *   - 根据 <html> 的 `dark` class，动态切换 .plantuml-image 的 data-light-src / data-dark-src
  *   - 加载失败时替换容器内容为错误提示 + 重试按钮
  *   - 为每个容器提供 pan-zoom（CSS transform）与全屏查看能力
- *   - 响应 astro:page-load（Swup）与主题切换事件
+ *   - 响应 astro:page-load（ClientRouter）与主题切换事件
  *
- * 通过 IIFE + window.plantumlInitialized 防止在 Swup 场景下重复初始化。
+ * 通过 IIFE + window.plantumlInitialized 防止在切页场景下重复初始化。
  */
 (() => {
   if (window.plantumlInitialized) {
@@ -373,7 +373,7 @@
   }
 
   /**
-   * 清理全部已打开的全屏 overlay；用于 Swup 页面切换前。
+   * 清理全部已打开的全屏 overlay；用于页面切换前。
    */
   function closeAllOverlays() {
     fullscreenOverlays.forEach((overlay) => {
@@ -410,7 +410,7 @@
     attributeFilter: ["class"],
   });
 
-  // Swup 导航清理
+  // ClientRouter 导航清理
   document.addEventListener("astro:before-preparation", closeAllOverlays);
   document.addEventListener("astro:page-load", () => {
     closeAllOverlays();

@@ -268,7 +268,7 @@ const remoteReferrerPolicy =
 		});
 	}
 
-	// 防止 Swup 切页重跑脚本时重复注册监听器（initCoverImages 由一次性 astro:page-load 监听器在切页时触发）
+	// 防止重复注册监听器（initCoverImages 由一次性 astro:page-load 监听器在切页时触发）
 	if (!window.__coverImageInit) {
 		window.__coverImageInit = true;
 		initCoverImages();

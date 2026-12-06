@@ -458,7 +458,7 @@ const relatedPosts = await getRelatedPosts(entry, 5);
                                 <div class="flex items-center gap-3">
                                     {siteConfig.post.share && (
                                         <SharePoster
-                                            client:load
+                                            client:visible
                                             title={entry.data.title}
                                             author={
                                                 entry.data.author ||
@@ -568,35 +568,38 @@ const relatedPosts = await getRelatedPosts(entry, 5);
         })()}
 
     <script>
-        const card = document.getElementById("outdated-card");
-        const dateStr = card?.dataset.date;
+        function updateOutdatedCard() {
+            const card = document.getElementById("outdated-card");
+            const dateStr = card?.dataset.date;
 
-        if (card && dateStr) {
-            // 讀取伺服器給的日期，用原生 Date 算出差異天數（避免向客戶端打包整個 dayjs）
-            const lastModified = new Date(dateStr);
-            const daysDiff = Math.floor(
-                (Date.now() - lastModified.getTime()) / 86400000,
-            );
-            const threshold = Number(card.dataset.threshold);
+            if (card && dateStr) {
+                // 讀取伺服器給的日期，用原生 Date 算出差異天數（避免向客戶端打包整個 dayjs）
+                const lastModified = new Date(dateStr);
+                const daysDiff = Math.floor(
+                    (Date.now() - lastModified.getTime()) / 86400000,
+                );
+                const threshold = Number(card.dataset.threshold);
 
-            // 如果超過閾值，就顯示卡片與提示文字
-            if (daysDiff >= threshold) {
-                card.classList.remove("hidden");
+                // 如果超過閾值，就顯示卡片與提示文字
+                if (daysDiff >= threshold) {
+                    card.classList.remove("hidden");
 
-                if (daysDiff >= 1) {
-                    const textEl = document.getElementById("days-ago-text");
-                    if (textEl && textEl.dataset.template) {
-                        textEl.textContent = `，${textEl.dataset.template.replace("{days}", daysDiff.toString())}`;
-                    }
+                    if (daysDiff >= 1) {
+                        const textEl = document.getElementById("days-ago-text");
+                        if (textEl && textEl.dataset.template) {
+                            textEl.textContent = `，${textEl.dataset.template.replace("{days}", daysDiff.toString())}`;
+                        }
 
-                    const warningEl =
-                        document.getElementById("outdated-warning");
-                    if (warningEl) {
-                        warningEl.classList.remove("hidden");
+                        const warningEl =
+                            document.getElementById("outdated-warning");
+                        if (warningEl) {
+                            warningEl.classList.remove("hidden");
+                        }
                     }
                 }
             }
         }
+        document.addEventListener("astro:page-load", updateOutdatedCard);
     </script>
 
     {siteConfig.post.postNavigation && (

@@ -33,7 +33,7 @@ const {
 // 静态容器 id（左侧为 wrapper，右侧为 static，保持原有 id 不变）
 const staticId =
 	side === "left" ? "left-sidebar-wrapper" : "right-sidebar-static";
-// 双侧栏或该侧为主侧栏时用静态容器（不被 swup 替换，避免闪烁）；否则用动态容器
+// 双侧栏或该侧为主侧栏时用静态容器（跨导航持久化，避免侧边栏闪烁）；否则用动态容器
 const staticShown = position === "both" || position === side;
 const hasComponents =
 	side === "left" ? effectiveHasLeftComponents : effectiveHasRightComponents;
@@ -57,6 +57,7 @@ const staticSideBarSide =
 		{enable ? (
 			<div
 				id={staticId}
+				transition:persist={staticId}
 				class="contents"
 				data-hide-sidebar-on-post={hideSidebarOnPostPage ? "true" : "false"}
 				style={side === "left" ? "contain: layout style paint;" : undefined}
@@ -73,10 +74,10 @@ const staticSideBarSide =
 		) : (
 			<div id={staticId} class="hidden"></div>
 		)}
-		<div id={`${side}-sidebar-dynamic`} class="hidden transition-swup-fade"></div>
+		<div id={`${side}-sidebar-dynamic`} class="hidden"></div>
 	</>
 ) : (
-	<div id={`${side}-sidebar-dynamic`} class="contents transition-swup-fade">
+	<div id={`${side}-sidebar-dynamic`} class="contents" transition:name={`${side}-sidebar-dynamic`} transition:animate="none">
 		{effectiveIsBothSidebars && hasComponents && (
 			<SideBar
 				side={side}

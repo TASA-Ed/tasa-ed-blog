@@ -89,8 +89,10 @@ export function getBannerVisibilityState(ctx: BannerVisibilityContext): BannerVi
 
   const isBannerMode = backgroundWallpaper.mode === "banner";
   const isFullscreenMode = backgroundWallpaper.mode === "fullscreen";
-  const canUseClassicFullscreen = isFullscreenMode &&
-    (backgroundWallpaper.fullscreen?.layout !== "hero" || displaySettingsConfig.fullscreenLayoutSwitchable);
+  const canUseClassicFullscreen =
+    isFullscreenMode &&
+    (backgroundWallpaper.fullscreen?.layout !== "hero" ||
+      displaySettingsConfig.fullscreenLayoutSwitchable);
   const isOverlayMode = backgroundWallpaper.mode === "overlay";
   const isWallpaperSwitchable = displaySettingsConfig.wallpaperModeSwitchable;
   const isBackgroundEnabled = backgroundWallpaper.mode !== "none" || isWallpaperSwitchable;

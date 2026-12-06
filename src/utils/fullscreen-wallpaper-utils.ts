@@ -10,32 +10,25 @@ let cachedMaxBlur: number | null = null; // 缓存的 --overlay-blur 解析值�
 let lastWrittenBlur = ""; // 上次实际写入的 --fullscreen-blur，值未变则跳过写入
 
 /** 仅当 transform/opacity 实际变化时才写入，减少对含标题文字的合成层的无谓逐帧更新 */
-function setTitleParallaxStyle(
-	overlay: HTMLElement,
-	transform: string,
-	opacity: string,
-): void {
+function setTitleParallaxStyle(overlay: HTMLElement, transform: string, opacity: string): void {
   if (overlay.style.transform === transform && overlay.style.opacity === opacity) return;
-	overlay.style.transform = transform;
-	overlay.style.opacity = opacity;
+  overlay.style.transform = transform;
+  overlay.style.opacity = opacity;
 }
 
 function isHeroFullscreenLayout(): boolean {
-	return (
-		document.documentElement.getAttribute("data-fullscreen-layout") === "hero"
-	);
+  return document.documentElement.getAttribute("data-fullscreen-layout") === "hero";
 }
 
 export function updateFullscreenTitleParallax(): void {
   const html = document.documentElement;
   const overlay = document.getElementById("banner-overlay-container");
   if (!overlay) return;
-  // 非全屏或页面过渡中：复位（让 transition-swup-fade 的 CSS 生效）
+  // 非全屏或页面过渡中：复位，避免干扰 View Transitions
   if (
     html.getAttribute("data-wallpaper-mode") !== "fullscreen" ||
     !isHeroFullscreenLayout() ||
-    html.classList.contains("is-animating") ||
-    html.classList.contains("is-changing")
+    html.classList.contains("is-page-transitioning")
   ) {
     setTitleParallaxStyle(overlay, "", "");
     return;
@@ -49,7 +42,11 @@ export function updateFullscreenTitleParallax(): void {
   // 标题随滚动上移，同时透明度渐变到 0（渐变消失，不弹跳）
   const fadeScroll = window.innerHeight * TITLE_FADE_RATIO;
   const ratio = Math.min(scrollY / fadeScroll, 1);
-  setTitleParallaxStyle(overlay, `translateY(${-Math.min(scrollY, fadeScroll)}px)`, String(1 - ratio));
+  setTitleParallaxStyle(
+    overlay,
+    `translateY(${-Math.min(scrollY, fadeScroll)}px)`,
+    String(1 - ratio),
+  );
 }
 
 function requestFullscreenTitleParallax(): void {
@@ -64,7 +61,7 @@ function requestFullscreenTitleParallax(): void {
 }
 
 // 非首页全屏壁纸模式：强制隐藏标题覆盖层（与 overlay 一致），
-// 处理运行时切换 / Swup 导航后 banner 渲染的覆盖层残留（内联 !important，不依赖 CSS 是否已刷新）
+// 处理运行时切换 / 切页导航后 banner 渲染的覆盖层残留（内联 !important，不依赖 CSS 是否已刷新）
 export function syncFullscreenOverlays(): void {
   const mode = document.documentElement.getAttribute("data-wallpaper-mode");
   const isHome = pathsEqual(window.location.pathname, url("/"));

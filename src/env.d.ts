@@ -40,7 +40,6 @@ declare global {
     exitImmersiveReading: () => void;
     toggleImmersiveTOC: () => void;
     __immersiveReadingInit?: boolean;
-    // swup is defined in global.d.ts
     // oxlint-disable-next-line typescript/no-explicit-any -- External library without types
     spine: any;
     closeAnnouncement: () => void;

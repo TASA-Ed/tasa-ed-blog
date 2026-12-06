@@ -25,7 +25,7 @@ Package manager is **pnpm** (enforced). Node.js >= 22 required.
 
 - `.astro` components for static content and layouts
 - `.svelte` components for interactive UI (search, settings, pagination, archive) — mounted with `client:load` or `client:visible`
-- Swup.js handles SPA-like page transitions with multiple container targets
+- Astro `ClientRouter` + native Web View Transitions API handle SPA-like page transitions with `transition:persist` chrome and `transition:name` regions
 
 ### Configuration-Driven
 
@@ -37,7 +37,7 @@ All features are toggled/configured via TypeScript files in `src/config/`, expor
 
 ### Layout System
 
-- `Layout.astro` — base HTML shell (head, body, theme init, analytics, Swup hooks)
+- `Layout.astro` — base HTML shell (head, body, theme init, analytics, `ClientRouter`, transition hooks)
 - `MainGridLayout.astro` — full page grid with sidebar(s), navbar, wallpaper, footer
 
 ### Content Collections
