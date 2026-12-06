@@ -380,8 +380,7 @@ function createWikiLinkCard(parsed, context) {
     resolveAlias(parsed, meta) ||
     (typeof meta.data.title === "string" && meta.data.title ? meta.data.title : resolvedPath);
   const encrypted = typeof meta.data.password === "string" && meta.data.password.length > 0;
-  const description =
-    !encrypted && typeof meta.data.description === "string" ? meta.data.description.trim() : "";
+  const description = typeof meta.data.description === "string" ? meta.data.description.trim() : "";
   const published = formatPublishedDate(meta.data.published);
   const category = typeof meta.data.category === "string" ? meta.data.category.trim() : "";
   const tags = Array.isArray(meta.data.tags)
@@ -406,7 +405,11 @@ function createWikiLinkCard(parsed, context) {
     );
   }
 
-  const info = [createElement("div", { class: "wlc-title" }, [createText(title)])];
+  const info = [
+    createElement("div", { class: `wlc-title${encrypted ? " wlc-encrypted" : ""}` }, [
+      createText(title),
+    ]),
+  ];
   if (description) {
     info.push(createElement("div", { class: "wlc-description" }, [createText(description)]));
   }
