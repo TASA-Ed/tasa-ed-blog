@@ -28,8 +28,7 @@ export function initLayout(): void {
 
   initializeFloatingPanels();
 
-  setClickOutsideToClose("display-setting", ["display-setting", "display-settings-switch"]);
-  setClickOutsideToClose("nav-menu-panel", ["nav-menu-panel", "nav-menu-switch"]);
+  // 全屏导航抽屉由自身遮罩关闭，无需注册 click-outside。
   setClickOutsideToClose("search-panel", ["search-panel", "search-bar", "search-switch"]);
   setClickOutsideToClose("wallpaper-mode-panel", ["wallpaper-mode-panel", "wallpaper-mode-switch"]);
   setClickOutsideToClose("theme-mode-panel", ["theme-mode-panel", "scheme-switch"]);

@@ -113,6 +113,9 @@ importers:
       glob:
         specifier: ^13.0.7
         version: 13.0.7
+      hast-util-from-html:
+        specifier: ^2.0.3
+        version: 2.1.0
       hastscript:
         specifier: ^9.0.3
         version: 9.0.3

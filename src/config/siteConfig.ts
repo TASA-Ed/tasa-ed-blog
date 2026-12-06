@@ -103,8 +103,8 @@ export const siteConfig: SiteConfig = {
     menuAlign: "center",
     // 导航栏图标和标题是否跟随主题色
     followTheme: false,
-    // 导航栏是否固定在顶部并始终可见
-    stickyNavbar: true,
+    // 导航栏模式："static" 随页面滚动消失，"fixed" 顶部常显，"dynamic" 下滑隐藏、上滑显示
+    navbarMode: "fixed",
   },
 
   // 站点开始日期，用于统计运行天数

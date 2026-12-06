@@ -1,4 +1,5 @@
 import { createNodeEngine } from "@mermanjs/node";
+import { fromHtml } from "hast-util-from-html";
 import { h } from "hastscript";
 import { visit } from "unist-util-visit";
 
@@ -16,14 +17,6 @@ import { extractText } from "./utils/extractText.js";
 
 const engine = await createNodeEngine();
 
-/**
- * 在构建时将 Mermaid 源码渲染为浅色和深色两套静态 SVG
- *
- * @param {string} mermaidCode - Mermaid 图表源码
- * @param {object} themeConfig - { lightTheme, darkTheme } 主题名
- * @param {number} diagramIndex - 当前文档中的图表序号
- * @returns {{ lightSvg: string, darkSvg: string }}
- */
 /**
  * 移除 SVG 内联 style 中的 max-width 限制，
  * 使图表能根据容器宽度自适应缩放
@@ -113,12 +106,14 @@ export function rehypeMermaid(options = {}) {
         return;
       }
 
-      // 替换为静态 SVG（浅色 + 深色双版本，CSS 控制显示）
+      // 解析为 HAST 元素，兼容 Markdown 和不支持 raw 节点的 MDX 管线。
       node.properties = { class: `${DIAGRAM_CONTAINER} ${MERMAID_CONTAINER}` };
+      const lightChildren = fromHtml(lightSvg, { fragment: true }).children;
+      const darkChildren = fromHtml(darkSvg, { fragment: true }).children;
       node.children = [
         h("div", { class: `${DIAGRAM_WRAPPER} ${MERMAID_WRAPPER}` }, [
-          h("div", { class: MERMAID_SVG_LIGHT }, [{ type: "raw", value: lightSvg }]),
-          h("div", { class: MERMAID_SVG_DARK }, [{ type: "raw", value: darkSvg }]),
+          h("div", { class: MERMAID_SVG_LIGHT }, lightChildren),
+          h("div", { class: MERMAID_SVG_DARK }, darkChildren),
         ]),
       ];
     });

@@ -1,7 +1,5 @@
-import { expressiveCodeConfig, siteConfig } from "@/config";
-import { BANNER_HEIGHT_HOME, BANNER_HEIGHT_NON_HOME } from "@/constants/constants";
+import { expressiveCodeConfig, navbarMode, siteConfig } from "@/config";
 import type { WALLPAPER_MODE } from "@/types/config";
-import { isBannerMode } from "@/utils/banner-utils";
 import { scheduleContentOverflowEnhancements } from "@/utils/content-overflow-utils";
 import { initializeFloatingPanels } from "@/utils/floating-panel-utils";
 import {
@@ -13,8 +11,6 @@ import { updateMainGridCols, updateSidebarComponentsVisibility } from "@/utils/g
 import { scrollFunction } from "@/utils/scroll-utils";
 import { syncBannerHomeTextVisibility, updateNavbarTransparency } from "@/utils/setting-utils";
 import { pathsEqual, url } from "@/utils/url-utils";
-
-const stickyNavbar = siteConfig.navbar.stickyNavbar ?? false;
 
 /**
  * 进度条：WAAPI 驱动 transform/opacity（合成线程动画）。
@@ -66,6 +62,8 @@ function registerSwupHooks(): void {
   window.swup.hooks.on("link:click", (_visit: unknown, { el }: { el: HTMLAnchorElement }) => {
     // Remove the delay for the first time page load
     document.documentElement.style.setProperty("--content-delay", "0ms");
+    // 抽屉位于持久布局中，导航时关闭以释放背景滚动锁。
+    document.getElementById("nav-menu-panel")?.classList.add("float-panel-closed");
 
     // 同页链接点击不需要过渡保护
     const targetHref = el.getAttribute("href") || "";
@@ -86,15 +84,11 @@ function registerSwupHooks(): void {
     }
 
     const navbar = document.getElementById("navbar-wrapper");
-    if (navbar && stickyNavbar) {
+    if (navbar) {
+      // 切页从显示态开始，避免上一页隐藏状态残留。
       navbar.classList.remove("navbar-hidden");
-    } else if (isBannerMode() && navbar) {
-      const currentIsHome = document.body.classList.contains("is-home");
-      const threshold =
-        window.innerHeight * ((currentIsHome ? BANNER_HEIGHT_HOME : BANNER_HEIGHT_NON_HOME) / 100) -
-        88;
-      if (document.documentElement.scrollTop >= threshold) {
-        navbar.classList.add("navbar-hidden");
+      if (navbarMode === "dynamic") {
+        document.body.classList.remove("dynamic-navbar-hidden");
       }
     }
   });
@@ -147,21 +141,26 @@ function registerSwupHooks(): void {
     // Start progress bar（WAAPI 合成线程动画，不强制回流）
     startProgressBar();
 
-    // 更新首页状态（body.is-home 驱动 CSS --content-top 等）
+    // 在 FLIP 前即时回顶，避免平滑滚动与内容位移叠加；移动端由 Swup 接管。
+    if (window.innerWidth >= 768) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // 更新首页状态（body.is-home 驱动 CSS --content-top 等）。
     const bodyElement = document.querySelector("body") as HTMLElement;
     const isHomePage = pathsEqual(visit.to.url, url("/"));
     const wasHome = bodyElement.classList.contains("is-home");
     const contentPanel = document.querySelector(".content-panel") as HTMLElement | null;
-    // FLIP 只在 is-home 状态变化（首页↔非首页）时才有意义；文章↔文章、首页↔首页
-    // 类未变 → delta 必为 0，直接短路，避免常见切页白付两次强制布局读取
+    // 同类页面之间没有位移，避免无谓的布局读取。
     if (isHomePage !== wasHome && contentPanel) {
-      const oldTop = contentPanel.getBoundingClientRect().top; // 类切换前读
+      const oldTop = contentPanel.getBoundingClientRect().top;
       bodyElement.classList.toggle("is-home", isHomePage);
-      const newTop = contentPanel.getBoundingClientRect().top; // 类切换后读
+      const newTop = contentPanel.getBoundingClientRect().top;
       const delta = oldTop - newTop;
-      // 超大位移（>75% 视口，如全屏首页→非首页）不做 FLIP：新页内容重排叠加会抖动，直接到位由 swup 淡入掩盖
-      if (delta !== 0 && Math.abs(delta) <= window.innerHeight * 0.75) {
-        // 标准 FLIP：禁用过渡→设 invert transform→回流提交→启用过渡→移除 transform（触发合成动画）
+      // 全屏首页允许整屏位移，其余模式保留超大位移保护。
+      const isFullscreen =
+        document.documentElement.getAttribute("data-wallpaper-mode") === "fullscreen";
+      if (delta !== 0 && (isFullscreen || Math.abs(delta) <= window.innerHeight * 0.75)) {
         contentPanel.style.willChange = "transform";
         contentPanel.style.transition = "none";
         contentPanel.style.transform = `translateY(${delta}px)`;
@@ -209,16 +208,6 @@ function registerSwupHooks(): void {
     if (toc) {
       toc.classList.add("toc-not-ready");
     }
-
-    // 确保页面滚动到顶部，切页期间使用即时回顶，移动端不使用，避免出现闪烁
-    // （非首页全屏模式与 overlay 一致、内容在最上面，回顶即内容顶部）
-    const shouldUseSmoothScroll = window.innerWidth >= 768;
-    if (shouldUseSmoothScroll) {
-      window.scrollTo({
-        top: 0,
-        behavior: "auto",
-      });
-    }
   });
   window.swup.hooks.on("page:view", () => {
     // 更新网格列数和侧边栏组件可见性
@@ -237,7 +226,7 @@ function registerSwupHooks(): void {
     syncFullscreenBlur();
     // 页面切换后同步首页标题显隐（body.is-home 已更新，按新页面重算 hidden 类）
     syncBannerHomeTextVisibility();
-    // 页面切换后按新页面刷新导航栏透明状态（全屏首页动态透明 / 非首页完全透明）
+    // 页面切换后刷新透明状态（首页可动态透明，非首页半透明）。
     updateNavbarTransparency(
       document.documentElement.getAttribute("data-wallpaper-mode") as WALLPAPER_MODE,
     );

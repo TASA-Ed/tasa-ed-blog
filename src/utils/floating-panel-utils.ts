@@ -42,6 +42,11 @@ function syncFloatingPanelState(panel: HTMLElement): void {
   if (wasOpen === true && !isOpen) {
     panel.dispatchEvent(new Event(FLOATING_PANEL_CLOSE_EVENT));
   }
+
+  // 抽屉的所有关闭路径都同步解除背景滚动锁。
+  if (panel.hasAttribute("data-floating-panel-scroll-lock")) {
+    document.body.classList.toggle("menu-open", isOpen);
+  }
 }
 
 function setFloatingPanelOpen(panel: HTMLElement, isOpen: boolean): void {

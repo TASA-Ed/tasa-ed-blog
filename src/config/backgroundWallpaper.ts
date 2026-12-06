@@ -98,7 +98,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
     },
     // 导航栏配置
     navbar: {
-      // 导航栏透明模式："semi" 半透明，"full" 完全透明，"semifull" 动态透明
+      // 导航栏透明模式："semi" 半透明，"semifull" 动态透明，"none" 纯色不透明
       transparentMode: "semi",
       // 毛玻璃模糊度，0 即关闭导航栏的毛玻璃
       // 注意：导航栏子菜单与浮动面板始终保留毛玻璃，模糊度跟随此项但有最小值
@@ -138,13 +138,15 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
   },
   // 全屏壁纸模式特有配置
   // 全屏模式下壁纸固定全屏显示，首屏居中标题，内容区在首屏之下、下滑时覆盖壁纸
-  // 模糊度、卡片透明度、层级复用 overlay 配置；导航栏透明模式由卡片透明度控制
+  // 壁纸模糊度、卡片透明度、层级复用 overlay 配置；导航栏透明模式与模糊度由 fullscreen.navbar 独立控制
   fullscreen: {
     // 图片位置
     position: "center",
     navbar: {
-      // 开启后首页顶部导航栏透明，下滑后变不透明（仅首页生效）
-      dynamicTransparent: false,
+      // 导航栏透明模式："semi" 半透明，"semifull" 首页顶部透明、下滑后半透明
+      transparentMode: "semi",
+      // 导航栏毛玻璃模糊度，0 即关闭
+      blur: 12,
     },
     // 首页下滑时壁纸模糊渐变开关（从 0 渐变为 overlay.blur 的最大模糊）
     // 保持桌面端和移动端均启用的默认行为
