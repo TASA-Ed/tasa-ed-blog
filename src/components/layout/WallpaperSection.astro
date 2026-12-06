@@ -736,7 +736,7 @@ const wallpaperPosition = state.isFullscreenMode
             </div>
         ) : null}
 
-        <!-- Gradient transition - 当水波纹关闭时显示，提供壁纸底部到背景色的平滑过渡 -->
+        <!-- 水波纹关闭时，通过渐变衔接壁纸与页面背景 -->
         {state.shouldRenderGradient ? (
             <div
                 class={`wallpaper-gradient absolute bottom-0 left-0 w-full pointer-events-none

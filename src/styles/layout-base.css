@@ -30,7 +30,7 @@
     --content-top: 100vh;
   }
 
-  /* banner wrapper：统一顶到顶部、高 65vh（不再用 -30vh/translateY 抵消；短屏高度由 layout-styles 媒体查询覆盖） */
+  /* banner wrapper：始终从顶部按实际高度布局，不通过平移裁切更高的横幅。 */
   html[data-wallpaper-mode="banner"] #wallpaper-wrapper {
     position: absolute;
     top: 0;
@@ -48,20 +48,13 @@
     display: none !important;
   }
 
-  /* banner 桌面端非首页：整块横幅用 transform 上移 20vh（合成层动画，平滑、不触发壁纸每帧重排）。
-     与内容区 FLIP（同为 transform）同步；不用 height 过渡，避免大图重布局掉帧 */
+  /* 桌面端非首页直接使用缩短后的高度，避免 transform 与 overflow 裁切在边缘漏出壁纸。 */
   @media (min-width: 1024px) {
     html[data-wallpaper-mode="banner"] body:not(.is-home) #wallpaper-wrapper {
-      transform: translateY(calc(var(--banner-height-non-home) - var(--banner-height-home)));
+      height: var(--banner-height-non-home);
     }
     html[data-wallpaper-mode="banner"] body:not(.is-home) .content-panel {
       --content-top: calc(var(--banner-height-non-home) - 3.5rem);
-    }
-    /* 非首页标题反向平移：抵消 wrapper 一半的 -20vh，使标题落在缩短后 45vh 横幅的正中 */
-    html[data-wallpaper-mode="banner"] body:not(.is-home) #banner-overlay-container .banner-home-text-overlay,
-    html[data-wallpaper-mode="banner"] body:not(.is-home) #banner-overlay-container .banner-page-title-overlay,
-    html[data-wallpaper-mode="banner"] body:not(.is-home) #banner-overlay-container .banner-post-meta-overlay {
-      transform: translateY(calc((var(--banner-height-home) - var(--banner-height-non-home)) / 2));
     }
   }
 
@@ -71,19 +64,9 @@
     @apply transition-all duration-300;
   }
 
-  /* 过渡：切页 / 切模式 / 初始化
-     - 切页：transform 合成动画（避免 top 每帧重排卡顿）
-     - 切模式：top 过渡（无 DOM 替换，已验证丝滑） */
+  /* 切页内容位移与壁纸模式切换；横幅尺寸由当前页面直接解析。 */
   @media (prefers-reduced-motion: no-preference) {
     html.is-page-transitioning .content-panel {
-      transition: transform 220ms linear;
-    }
-    html.is-page-transitioning #wallpaper-wrapper {
-      transition: transform 220ms linear;
-    }
-    html.is-page-transitioning #banner-overlay-container .banner-home-text-overlay,
-    html.is-page-transitioning #banner-overlay-container .banner-page-title-overlay,
-    html.is-page-transitioning #banner-overlay-container .banner-post-meta-overlay {
       transition: transform 220ms linear;
     }
   }

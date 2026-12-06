@@ -51,6 +51,12 @@
     display: none;
 }
 
+/* 命名快照会隔离后代的 backdrop-filter；平时让导航栏直接采样壁纸与横幅文字，
+   仅切页期间保留 navbar-top 快照的独立层级。 */
+html:not(.is-page-transitioning) #top-row {
+    view-transition-name: none;
+}
+
 /* 保持顶部固定导航栏在 View Transition 期间处于最顶层且无快照动画，避免下方主内容淡出/上移时覆盖导航栏 */
 ::view-transition-group(navbar-top) {
     z-index: 100;

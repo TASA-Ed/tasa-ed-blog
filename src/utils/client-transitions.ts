@@ -156,18 +156,15 @@ function syncClientPreferencesToDocument(targetDoc: Document): void {
 }
 
 /**
- * 同步无障碍焦点：View Transition 不会自动移动焦点，将焦点移至新页面的主内容/标题以保持键盘与读屏上下文。
+ * 切页后将焦点交给页面标题，保留读屏上下文与后续 Tab 顺序，避免整块内容出现默认焦点外框。
  */
 function routeAccessibleFocus(): void {
-  const main = document.getElementById("main-content");
-  if (!main) return;
+  const heading = document.querySelector<HTMLElement>("#main-content > h1");
+  if (!heading) return;
   // 仅在当前焦点丢失（回退到 body）或指向已移除元素时转移，避免打断主动交互（如搜索框）
   const active = document.activeElement;
   if (!active || active === document.body || !document.body.contains(active)) {
-    if (!main.hasAttribute("tabindex")) {
-      main.setAttribute("tabindex", "-1");
-    }
-    main.focus({ preventScroll: true });
+    heading.focus({ preventScroll: true });
   }
 }
 
@@ -212,8 +209,15 @@ export function setupClientTransitions(): void {
     // 在 View Transition 捕获新快照前，将运行时偏好与状态同步到 incoming document
     syncClientPreferencesToDocument(swapEvent.newDocument);
     // 用户关闭系统动画时直接跳过 ViewTransition 快照合成，避免整页重建快照造成的背景闪烁
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      swapEvent.viewTransition?.skipTransition();
+    const transition = swapEvent.viewTransition;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && transition) {
+      // skipTransition() 会拒绝 ready；仅处理主动跳过产生的 AbortError。
+      void transition.ready.catch((error: unknown) => {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          throw error;
+        }
+      });
+      transition.skipTransition();
     }
   });
 

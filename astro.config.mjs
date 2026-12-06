@@ -7,7 +7,7 @@ import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-s
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
-import expressiveCode from "astro-expressive-code";
+import expressiveCode, { createAstroRenderer } from "astro-expressive-code";
 import icon from "astro-icon";
 import { pluginLanguageLogo } from "ec-lang-logo"; /* Language Logo */
 import { pluginCollapsible } from "expressive-code-collapsible"; /* Collapsible */
@@ -55,6 +55,8 @@ import { collectUsedFontCssVars } from "./src/utils/fontHelper";
 if (process.env.NODE_ENV === "development") {
 	setMaxListeners(20);
 }
+
+let expressiveCodeAssets = [];
 
 // https://astro.build/config
 export default defineConfig({
@@ -118,6 +120,14 @@ export default defineConfig({
 			},
 		}),
 		expressiveCode({
+			async customCreateAstroRenderer(args) {
+				const renderer = await createAstroRenderer(args);
+				expressiveCodeAssets = [
+					...renderer.hashedStyles.map(([path]) => path),
+					...renderer.hashedScripts.map(([path]) => path),
+				];
+				return renderer;
+			},
 			themes: [expressiveCodeConfig.darkTheme, expressiveCodeConfig.lightTheme],
 			useDarkModeMediaQuery: false,
 			themeCssSelector: (theme) => `[data-theme='${theme.name}']`,
@@ -191,6 +201,15 @@ export default defineConfig({
 				showCopyToClipboardButton: true,
 			},
 		}),
+		{
+			name: "expressive-code-content-cache",
+			hooks: {
+				"astro:config:setup": ({ config }) => {
+					// EC 的 unified 插件将配置藏在闭包中；资源哈希必须参与正文缓存失效判断。
+					config.markdown.processor.options.expressiveCodeAssets = expressiveCodeAssets;
+				},
+			},
+		},
 		svelte(),
 		sitemap({
 			filter: (page) => {

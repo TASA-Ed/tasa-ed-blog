@@ -138,7 +138,7 @@ const {
                     transition:animate="none"
                     data-current-post-category={postCategory || ""}
                 >
-                    <h1 class="sr-only">{heading || title}</h1>
+                    <h1 class="sr-only" tabindex="-1">{heading || title}</h1>
                     <div id="content-wrapper" class="onload-animation">
                         <slot></slot>
                     </div>
